@@ -1,3 +1,4 @@
+import { Transfer } from "./transfer";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -169,6 +170,29 @@ function Settings({ data, update, pref, customize }) {
   const [shortcut, setShortcut] = useState(() => desktop?.shortcut());
   const [problem, setProblem] = useState("");
 
+  const [transfer, setTransfer] = useState(null);
+  function replace(next) {
+    return update({
+      home: undefined,
+      tasks: [],
+      focus: null,
+      focusLog: {},
+      viewings: [],
+      bills: [],
+      allocations: {},
+      habits: [],
+      weekRules: undefined,
+      templates: [],
+      projects: undefined,
+      reviewTargets: undefined,
+      notes: undefined,
+      studio: undefined,
+      focusRecords: undefined,
+      wealth: undefined,
+      ...next,
+      budgets: next.budgets || {},
+    });
+  }
   function backup() {
     const a = document.createElement("a");
     a.download = "Unified-" + key(new Date()) + ".json";
@@ -183,7 +207,10 @@ function Settings({ data, update, pref, customize }) {
     e.target.value = "";
     if (!file) return;
     try {
-      const next = validate(JSON.parse(await file.text()));
+      const parsed = JSON.parse(await file.text());
+      if (parsed?.format === "unified-workspace-v1")
+        return setTransfer({ archive: parsed });
+      const next = validate(parsed);
       if (
         confirm(
           "Replace this profile with " +
@@ -201,26 +228,7 @@ function Settings({ data, update, pref, customize }) {
             " expense rows? The journal is separate.",
         )
       )
-        update({
-          home: undefined,
-          tasks: [],
-          focus: null,
-          focusLog: {},
-          viewings: [],
-          bills: [],
-          allocations: {},
-          habits: [],
-          weekRules: undefined,
-          templates: [],
-          projects: undefined,
-          reviewTargets: undefined,
-          notes: undefined,
-          studio: undefined,
-          focusRecords: undefined,
-          wealth: undefined,
-          ...next,
-          budgets: next.budgets || {},
-        });
+        replace(next);
     } catch {
       alert("Unable to restore. Choose a valid Unified 2 backup.");
     }
@@ -359,6 +367,32 @@ function Settings({ data, update, pref, customize }) {
         </div>
       </article>
       <article>
+        <h3>Import &amp; export</h3>
+        <div className="line wrap">
+          <button className="primary" onClick={() => setTransfer({})}>
+            <Download />
+            Encrypted export
+          </button>
+          <button
+            className="outline"
+            onClick={() => document.getElementById("workspaceFile").click()}
+          >
+            <Upload />
+            Import data
+          </button>
+        </div>
+        <p>
+          Download a password-protected workspace or import an encrypted or
+          plain JSON backup. Use Journal for diary backups.
+        </p>
+        {transfer && (
+          <Transfer
+            {...transfer}
+            data={data}
+            replace={replace}
+            close={() => setTransfer(null)}
+          />
+        )}
         <h3>Local data</h3>
         <p>
           {desktop ? "SQLite on this computer" : "This browser profile"} ·
@@ -374,7 +408,13 @@ function Settings({ data, update, pref, customize }) {
           <label className="outline">
             <Upload />
             Restore
-            <input hidden type="file" accept=".json" onChange={restore} />
+            <input
+              id="workspaceFile"
+              hidden
+              type="file"
+              accept=".json"
+              onChange={restore}
+            />
           </label>
         </div>
       </article>

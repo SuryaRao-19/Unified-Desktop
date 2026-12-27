@@ -1,3 +1,4 @@
+import { Transfer } from "./transfer";
 import { Recovery } from "./privateTools";
 import React, { useState, useEffect, useRef } from "react";
 import { BookLock, Lock, Download, Upload } from "lucide-react";
@@ -51,8 +52,10 @@ export function Journal() {
   }
   const existing = !!localStorage.getItem(store);
   const setup = !existing && !restore;
+  const [copy, protect] = useState(false);
   const epoch = useRef(0);
   function lock() {
+    protect(false);
     epoch.current++;
     verify(false);
     recovery(false);
@@ -230,6 +233,13 @@ export function Journal() {
             </label>
           )}
         </div>
+        <small>AES-256-GCM · Encrypted on this device</small>
+        {existing && !restore && !gate && record && (
+          <button className="outline" onClick={() => protect(true)}>
+            Protect a journal copy
+          </button>
+        )}
+        {copy && <Transfer journal={record} close={() => protect(false)} />}
         {record?.recovery && (
           <button onClick={() => recovery(true)}>Use recovery key</button>
         )}

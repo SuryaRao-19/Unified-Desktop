@@ -18,10 +18,10 @@ if not archive.exists():
 checksums = json.loads((electron / 'checksums.json').read_text())
 if hashlib.sha256(archive.read_bytes()).hexdigest() != checksums[source]:
     raise ValueError('Electron archive does not match the installed release.')
-target = dest / 'Unified-Desktop-2-Alpha15-Windows-x64.zip'
+target = dest / 'Unified-Desktop-2-Alpha16-Windows-x64.zip'
 assets = [root / name for name in ['package.json','desktop.cjs','preload.cjs','icon.png','dist/index.html']]
 assets.extend(p for p in (root/'dist/assets').rglob('*') if p.is_file())
-prefix = "Unified Desktop Alpha 15/"
+prefix = "Unified Desktop Alpha 16/"
 app = prefix+'resources/app/'
 with zipfile.ZipFile(archive) as original, zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as output:
     for info in original.infolist():

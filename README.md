@@ -1,10 +1,10 @@
-# Unified Desktop 2 · Alpha 14 + 15
+# Unified Desktop 2 · Alpha 16
 
-Combined version 2.0.0-alpha.15. See ROADMAP for the ten-phase guide, keyboard controls, and examples. The dashboard, projects, weekly review, calendar, task board, weekly planner, habits, expense sheet, encrypted diary and WatchVault are local.
+Combined version 2.0.0-alpha.16. See ROADMAP for the ten-phase guide, keyboard controls, and examples. The dashboard, projects, weekly review, calendar, task board, weekly planner, habits, expense sheet, encrypted diary and WatchVault are local.
 
-## Upgrade from Alpha 13
+## Upgrade from Alpha 15
 
-Make a profile backup in Settings and a separate encrypted backup from the locked Journal screen. Quit through the tray. Extract the new release to a separate folder. It uses the Alpha 13 profile on the same operating-system account. Keep the backups and avoid editing with older builds after saving new fields. The original application in the screenshots used an unverified format.
+Make a profile backup in Settings and a separate encrypted backup from the locked Journal screen. Quit through the tray. Extract the new release to a separate folder. It uses the Alpha 15 profile on the same operating-system account. Keep the backups and avoid editing with older builds after saving new fields. The original application in the screenshots used an unverified format.
 
 ## Try the Windows x64 build
 
@@ -16,6 +16,13 @@ Make a profile backup in Settings and a separate encrypted backup from the locke
 Tested in Linux Electron and Chromium. Windows execution, notifications, multi-monitor scaling and the Windows shell integration still need testing on a Windows device. No installer or update service is included.
 
 ## Current release
+
+- In Settings, choose Lavender, Citrus, Lagoon, Espresso, Nebula or Pine alongside the original nine palettes.
+- Under Import & export, choose Encrypted export to download a verified workspace file. Import data accepts encrypted and plain JSON. Check the counts before replacing your workspace. Encrypted workspace files require the file password. Settings → Backup still produces plain JSON.
+- Journal writes now verify ciphertext before replacing the stored record. On the locked screen choose Protect a journal copy to download a separately encrypted file. Enter your current password and a different file password. Your existing recovery key cannot open this copy. After restoring this copy, use the file password to unlock and generate a new recovery key. Encrypted backup still copies your existing vault unchanged.
+- Encryption of exported files leaves the local workspace outside Journal unencrypted. Both backup types are needed to transfer everything.
+
+## Earlier releases
 
 ### Alpha 14 · Notes desk
 
@@ -42,7 +49,7 @@ Notes, including trash, focus history with task and project titles, and workspac
 ### Dashboard and projects
 
 1. **Dashboard.** Terraces changes its light with the local clock. It is the starting scene for new profiles. In Customize, choose Dunes, Terraces, Harbor, Valley, Lake or Quiet. Existing choices are preserved. Review week opens the new activity page.
-2. **Appearance.** Try Blossom for a warm light theme or Fjord for a deep teal theme. Nine presets work with the existing font, density, accent and reduced motion settings. The dashboard header and project task rows adapt to narrow windows.
+2. **Appearance.** Try Blossom for a warm light theme or Fjord for a deep teal theme. Fifteen presets work with the existing font, density, accent and reduced motion settings. The dashboard header and project task rows adapt to narrow windows.
 3. **Projects.** Every existing project name on a task becomes a group automatically. Unassigned tasks appear under Inbox. Create a project with an outcome, color and target date. Rename it to move the associated tasks together. Search by name or outcome, switch between list and cards, and sort by progress, remaining time, overdue count or target date. Pinned projects appear first and can also appear on the dashboard.
 4. **Milestones.** Add dated checkpoints, edit their names and dates, mark them complete and revisit them from the project timeline. Task completion drives the percentage. Estimated remaining time excludes completed tasks. Archiving hides a project from the active list and dashboard while retaining its tasks and reminders. Restore it from Archived.
 5. **Scheduling.** Explore fourteen days at a time. A numbered cell opens the day's deadlines, linked blocks, milestones and targets. Select Schedule project to preview a seven-day plan for open tasks without existing blocks. The preview uses Week planner rules, flags late placements, and allows exclusions. Review the suggestions before booking. The calendar offers immediate undo. Project targets and milestones do not automatically create appointments.

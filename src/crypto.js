@@ -58,7 +58,7 @@ export async function createVault(password) {
   };
   return { record, key, entries: {} };
 }
-export async function openVault(record, password) {
+async function readEnvelope(record, password) {
   if (record.version !== 1) throw Error("Unknown journal format");
   const key = await crypto.subtle.unwrapKey(
     "raw",
@@ -69,7 +69,11 @@ export async function openVault(record, password) {
     false,
     ["encrypt", "decrypt"],
   );
-  const entries = JSON.parse(
+  const entries = await decryptPayload(key, record);
+  return { key, entries, record };
+}
+async function decryptPayload(key, record) {
+  return JSON.parse(
     decoder.decode(
       await crypto.subtle.decrypt(
         { name: "AES-GCM", iv: decode(record.iv) },
@@ -78,6 +82,9 @@ export async function openVault(record, password) {
       ),
     ),
   );
+}
+export async function openVault(record, password) {
+  const { key, entries } = await readEnvelope(record, password);
   if (!entries || typeof entries !== "object" || Array.isArray(entries))
     throw Error("Invalid journal");
   for (const [day, value] of Object.entries(entries)) {
@@ -153,4 +160,28 @@ export async function recoverJournal(record, code, password) {
     code.trim(),
     password,
   );
+}
+
+// Use the journal's key wrapping scheme with a separate workspace format.
+const format = "unified-workspace-v1";
+export async function exportWorkspace(data, password) {
+  if (password.length < 12) throw Error("Use at least 12 characters");
+  const { record, key } = await createVault(password);
+  const archive = { ...record, format, ...(await seal(key, { format, data })) };
+  await importWorkspace(archive, password);
+  return archive;
+}
+export async function importWorkspace(archive, password) {
+  if (archive.format !== format) throw Error("Unknown archive");
+  const { entries } = await readEnvelope(archive, password);
+  if (entries?.format !== format || !entries.data)
+    throw Error("Invalid workspace");
+  return entries.data;
+}
+export async function verifiedSeal(key, entries) {
+  const encrypted = await seal(key, entries);
+  const check = await decryptPayload(key, encrypted);
+  if (JSON.stringify(check) !== JSON.stringify(entries))
+    throw Error("Encryption verification failed");
+  return encrypted;
 }

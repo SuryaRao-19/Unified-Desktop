@@ -51,7 +51,7 @@ import {
   prompts,
 } from "./diaryTools";
 import { Landscape } from "./landscape";
-import { seal, rotateVault } from "./crypto";
+import { verifiedSeal, rotateVault } from "./crypto";
 import "./writing.css";
 import { moods } from "./diaryTools";
 import { Reflection } from "./reflection";
@@ -355,7 +355,7 @@ export function Diary({ session, lock, store }) {
     chain.current = chain.current
       .then(async () => {
         if (id !== revision.current) return;
-        const encrypted = await seal(session.key, next);
+        const encrypted = await verifiedSeal(session.key, next);
         if (localStorage.getItem(store) !== JSON.stringify(session.record))
           throw Error();
         const record = { ...session.record, ...encrypted };
