@@ -1,0 +1,486 @@
+/* Journal lock screen */
+.app main:has(.journal) {
+  background: radial-gradient(
+    ellipse at 35% 20%,
+    var(--paper),
+    var(--tint) 90%
+  );
+}
+.app .journal {
+  max-width: 620px;
+  padding: 34px 28px;
+}
+.app .journal article {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  padding: 0 40px 26px;
+  gap: 12px;
+  box-shadow:
+    0 16px 55px #24193c0c,
+    0 2px 7px #24193c07;
+}
+.lockScene {
+  margin: 0 -40px;
+  width: calc(100% + 80px);
+  height: 146px;
+}
+.landscape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dark .landscape {
+  filter: saturate(0.75) brightness(0.67);
+}
+.lockBadge {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  margin-top: -40px;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 4px 16px #12184116;
+}
+.lockBadge svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.6;
+}
+.app .journal h1 {
+  font-size: 26px;
+}
+.app .journal form {
+  margin: 5px 0 0;
+  gap: 12px;
+}
+.app .journal input:not([hidden]) {
+  height: 41px;
+}
+.app .journal .primary {
+  height: 40px;
+}
+.journal article > small {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 11px;
+}
+.journal article > .line {
+  font-size: 12px;
+  width: 100%;
+  justify-content: center;
+}
+.journal article > .line .outline {
+  box-shadow: none;
+  border: none;
+  color: var(--dim);
+}
+/* Notebook */
+.notebook {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--side);
+}
+.noteHead {
+  min-height: 74px;
+  background: var(--paper);
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.noteHead h1 {
+  font-size: 22px;
+}
+.noteHead .outline {
+  margin-left: 6px;
+}
+.noteLayout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  isolation: isolate;
+}
+.writing {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.panorama {
+  position: relative;
+  height: clamp(106px, 17vh, 210px);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.paper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  gap: 12px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 21px clamp(24px, 3.1vw, 52px) 15px;
+}
+.app .writing input.noteTitle {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 2.7vw, 42px);
+  font-weight: 500;
+  border: none;
+  padding: 0 2px;
+  height: 1.28em;
+  letter-spacing: -0.04em;
+  box-shadow: none;
+  border-radius: 2px;
+}
+.app .writing input.noteTitle:focus,
+.app .writing textarea:focus {
+  outline: none;
+}
+.noteDate {
+  gap: 1px;
+  margin: 0 -5px;
+}
+.noteDate button {
+  font-size: 12px;
+  color: var(--dim);
+}
+.datePicker {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-weight: 580;
+  font-size: 12px;
+  color: var(--ink);
+  padding: 5px 4px;
+  cursor: pointer;
+}
+.datePicker:focus-within {
+  outline: 2px solid var(--ink);
+}
+.datePicker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.noteMeta select,
+.typeBar select {
+  font-size: 12px;
+  color: var(--muted);
+  height: 30px;
+  min-height: 30px;
+  background-color: var(--side);
+  border: 0;
+  box-shadow: none;
+}
+.noteMeta select {
+  border-radius: 20px;
+  color: var(--ink);
+  background-color: var(--soft);
+  padding-left: 15px;
+}
+.searchBox {
+  display: flex;
+  flex-direction: row;
+  min-width: 0;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.searchBox svg {
+  position: absolute;
+  left: 11px;
+  color: var(--dim);
+  height: 14px;
+  width: 14px;
+}
+.app .searchBox input {
+  padding-left: 32px;
+  font-size: 12px;
+}
+.noteMeta .searchBox input {
+  border: 0;
+  box-shadow: none;
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 16px;
+  background: var(--wash);
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.prompt button:first-of-type {
+  font-size: 13px;
+  font-weight: 480;
+  white-space: normal;
+  padding: 4px;
+  text-align: left;
+}
+.prompt button:last-child {
+  margin-left: auto;
+  color: var(--ink);
+}
+.prompt button:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.typeBar {
+  gap: 3px;
+  border-block: 1px solid var(--line);
+  padding-block: 6px;
+}
+.typeBar svg {
+  width: 16px;
+  height: 16px;
+}
+.typeBar button:last-child {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 610;
+}
+.journalText {
+  display: flex;
+  flex: 1;
+  min-height: 205px;
+  font:
+    19px/1.8 Georgia,
+    serif;
+  letter-spacing: 0;
+}
+.journalText.Sans {
+  font:
+    16px/1.9 Inter,
+    system-ui,
+    sans-serif;
+}
+.journalText.Mono {
+  font:
+    15px/1.85 ui-monospace,
+    monospace;
+}
+.app .journalText textarea,
+.readPage {
+  flex: 1;
+  resize: none;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 2px;
+  height: auto;
+  min-height: 180px;
+  overflow: auto;
+}
+.app .journalText textarea {
+  field-sizing: content;
+}
+.readPage {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.readPage p,
+.readPage li,
+.readPage blockquote {
+  font: inherit;
+  color: var(--text);
+  margin: 0;
+}
+.readPage li {
+  margin-left: 1.3em;
+}
+.readPage blockquote {
+  border-left: 3px solid var(--ink);
+  padding-left: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+.readPage h2 {
+  margin: 10px 0;
+  font-size: 1.23em;
+}
+.saved {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.saved small {
+  font-size: 11px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.saved small svg {
+  color: var(--ink);
+  height: 15px;
+  width: 15px;
+}
+.notebook.immersed {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.immersed .writing {
+  padding-top: 3vh;
+}
+.immersed .paper {
+  max-width: 850px;
+}
+.history {
+  width: 276px;
+  flex: none;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: auto;
+  background: var(--side);
+  border-left: 1px solid var(--line);
+}
+.history .line {
+  gap: 4px;
+}
+.history > .line button {
+  color: var(--dim);
+  padding: 0 7px;
+}
+button.marked,
+.entryList small svg {
+  color: #d78a22;
+}
+.history .mini {
+  margin: 0;
+  padding: 8px 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.history .weeks button {
+  position: relative;
+  color: var(--text);
+}
+.history .weeks .chosen {
+  color: white;
+}
+.recorded:after {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  margin-left: -1.5px;
+  height: 3px;
+  width: 3px;
+  content: "";
+  border-radius: 50%;
+  background: var(--ink);
+}
+.recorded.chosen:after {
+  background: white;
+}
+.entryList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.entryList button {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+  min-height: 60px;
+}
+.entryList button b {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 560;
+}
+.entryList small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.entryList small svg {
+  height: 12px;
+  width: 12px;
+}
+@media (max-width: 1060px) {
+  .history {
+    position: absolute;
+    right: 0;
+    height: 100%;
+    z-index: 2;
+    box-shadow: -10px 0 30px #1c203311;
+  }
+  .noteHead {
+    padding-inline: 14px;
+    gap: 5px;
+  }
+}
+@media (max-width: 850px) {
+  .app .collapsed main > .notebook,
+  .app.collapsed main > .notebook {
+    padding-left: 0;
+  }
+  .collapsed .noteHead {
+    padding-left: 50px;
+  }
+  .noteHead h1 {
+    font-size: 18px;
+  }
+}
+@media (min-width: 851px) {
+  .collapsed main > .notebook:nth-child(2) {
+    padding-left: 0;
+  }
+  .collapsed .noteHead {
+    padding-left: 50px;
+  }
+}
+@media (max-width: 600px) {
+  .noteHead {
+    flex-wrap: wrap;
+  }
+  .noteHead h1 {
+    font-size: 15px;
+  }
+  .noteHead .outline {
+    font-size: 11px;
+    padding-inline: 5px;
+    gap: 2px;
+  }
+  .noteHead .icon {
+    padding: 3px;
+    min-width: 24px;
+  }
+  .paper {
+    padding: 14px;
+  }
+  .datePicker {
+    font-size: 11px;
+  }
+  .app .journal {
+    padding: 68px 12px 12px !important;
+  }
+  .app .journal article {
+    padding-inline: 20px;
+  }
+  .lockScene {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+}

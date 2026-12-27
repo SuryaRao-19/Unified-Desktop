@@ -1,0 +1,458 @@
+[data-note="Iris"] {
+  --mark: #8060de;
+}
+[data-note="Lagoon"] {
+  --mark: #138c80;
+}
+[data-note="Amber"] {
+  --mark: #ce8223;
+}
+[data-note="Peony"] {
+  --mark: #c94f82;
+}
+[data-note="Sky"] {
+  --mark: #4279cd;
+}
+[data-note="Slate"] {
+  --mark: #617586;
+}
+.app .colorPicker button {
+  border-radius: 50%;
+  color: white;
+  background: var(--mark);
+  height: 30px;
+  min-height: 30px;
+  width: 30px;
+  padding: 0;
+}
+.colorPicker button[aria-pressed="true"] {
+  outline: 2px solid var(--mark);
+  outline-offset: 3px;
+}
+.noteWarning {
+  padding: 13px 16px;
+  border-radius: 12px;
+  line-height: 1.55;
+  background: var(--side);
+  color: var(--dim);
+}
+.app .deskPage,
+.app .studioPage {
+  --surface-shadow: 0 6px 26px #20264808;
+  min-width: 0;
+  width: 100%;
+  padding: clamp(20px, 2.6vw, 40px);
+  gap: 22px;
+  max-width: 1540px;
+  flex: none;
+}
+.app .deskPage > header h1,
+.app .studioPage > header h1 {
+  font-size: 28px;
+  letter-spacing: -0.045em;
+  margin: 0 0 5px;
+}
+.deskShell {
+  display: grid;
+  grid-template-columns: clamp(270px, 23vw, 340px) minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+.noteShelf,
+.notePaper,
+.deskBlank {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--surface-shadow);
+  border-radius: 20px;
+  min-width: 0;
+}
+.noteShelf {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.noteShelf .searchBox {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  max-width: none;
+}
+.noteShelf .atlasTabs {
+  justify-content: space-around;
+}
+.noteShelf .atlasTabs button {
+  flex: 1;
+  padding: 6px;
+}
+.deskFilter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.app .noteShelf select {
+  min-width: 0;
+  font-size: 12px;
+  padding: 4px 7px;
+  text-overflow: ellipsis;
+}
+.noteShelf > .line select {
+  border: none;
+  background: var(--side);
+  min-height: 28px;
+  height: 28px;
+}
+.deskCards {
+  display: grid;
+  grid-auto-rows: max-content;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-y: auto;
+  align-content: start;
+  gap: 6px;
+  scrollbar-width: thin;
+}
+.app .deskCards button {
+  display: grid;
+  grid-auto-rows: max-content;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  white-space: normal;
+  text-align: left;
+  border-radius: 13px;
+  padding: 15px;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+}
+.deskCards button:hover {
+  background: var(--side);
+}
+.app .deskCards button[aria-current="true"] {
+  background: color-mix(in srgb, var(--mark) 9%, var(--paper));
+  border-color: color-mix(in srgb, var(--mark) 28%, var(--line));
+}
+.deskCards button b,
+.deskCards button small,
+.deskFolder {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+.deskCards button b {
+  font-size: 14px;
+  flex: 1;
+  letter-spacing: -0.02em;
+}
+.deskCards i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--mark);
+}
+.deskCards svg {
+  width: 14px;
+  color: var(--mark);
+}
+.deskCards button > span {
+  font-weight: 400;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--dim);
+}
+.deskCards button small {
+  font-size: 11px;
+  font-weight: 500;
+}
+.app .notePaper {
+  align-items: stretch;
+  gap: 14px;
+  padding: clamp(16px, 2.5vw, 38px);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--mark) 7%, var(--paper)),
+    var(--paper) 32%
+  );
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.noteHeadBar {
+  gap: 4px;
+}
+.noteHeadBar .icon,
+.noteBar .icon,
+.noteLinks .icon {
+  color: var(--dim);
+  min-height: 30px;
+  width: 30px;
+}
+.noteHeadBar .icon[aria-pressed="true"] {
+  color: var(--ink);
+}
+.deskFolder {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--dim);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.deskFolder svg {
+  color: var(--mark);
+}
+.app .notePaper > h2 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  letter-spacing: -0.05em;
+  font-weight: 670;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+.noteMeta {
+  gap: 6px;
+}
+.noteMeta button {
+  color: var(--ink);
+  background: var(--soft);
+  padding: 3px 9px;
+  min-height: 24px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.noteBar {
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+  gap: 3px;
+}
+.noteBar button {
+  font-size: 12px;
+}
+.app .noteBody,
+.noteReading {
+  min-height: 260px;
+  flex: 1;
+  width: 100%;
+  padding: 10px 4px;
+  overflow-y: auto;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font:
+    17px/1.87 Georgia,
+    serif;
+  letter-spacing: 0.001em;
+  outline: none;
+  resize: none;
+  color: var(--text);
+  scrollbar-width: thin;
+}
+.app .noteBody:focus {
+  outline: 1px solid color-mix(in srgb, var(--mark) 25%, transparent);
+  outline-offset: 5px;
+}
+.noteReading {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.noteReading p {
+  margin: 0;
+  color: inherit;
+}
+.noteReading h2 {
+  font: 650 20px Inter;
+  margin: 14px 0 8px;
+  letter-spacing: -0.03em;
+}
+.noteReading blockquote {
+  padding: 6px 18px;
+  border-left: 3px solid var(--mark);
+  margin: 16px 0;
+  background: var(--side);
+}
+.notePaper footer {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  justify-content: space-between;
+}
+.notePaper footer small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.notePaper footer svg {
+  color: var(--mark);
+  width: 14px;
+}
+.noteLinks {
+  display: grid;
+  gap: 6px;
+}
+.noteLinks > .line > span {
+  gap: 0;
+  padding: 1px;
+  background: var(--side);
+  border-radius: 10px;
+  max-width: 100%;
+}
+.noteLinks span button {
+  font-size: 12px;
+  min-height: 28px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.noteLinks svg {
+  width: 14px;
+}
+.noteChoices {
+  display: grid;
+  gap: 6px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.noteChoices .searchBox {
+  flex-direction: row;
+  align-items: center;
+}
+.app .noteCheck {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.noteCheck input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.noteCheck input:checked + span {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+.noteCheck span small {
+  color: var(--ink);
+}
+.noteReading .noteCheck {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.app .deskBlank {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 380px;
+  padding: 30px;
+}
+.deskBlank > svg {
+  width: 54px;
+  height: 54px;
+  padding: 14px;
+  border-radius: 17px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.deskBlank h2 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 4px 0;
+}
+.deskBlank p {
+  max-width: 360px;
+  margin: 0 0 10px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+.deskWide .deskShell {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 950px);
+  margin: auto;
+}
+.deskWide .noteShelf,
+.app .backToNotes {
+  display: none;
+}
+.notePins svg {
+  color: var(--ink);
+}
+@media (min-width: 961px) {
+  .deskShell {
+    height: max(600px, calc(100dvh - 150px));
+  }
+  .noteShelf,
+  .notePaper,
+  .deskBlank {
+    max-height: 100%;
+  }
+  .deskShell {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .deskShell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .deskPage:not(.deskDetail) .notePaper,
+  .deskDetail .noteShelf {
+    display: none;
+  }
+  .app .backToNotes {
+    display: flex;
+  }
+  .app .noteBody,
+  .noteReading {
+    min-height: 45vh;
+  }
+  .deskCards {
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  }
+  .deskPage .deskBlank {
+    min-height: 220px;
+  }
+}
+@media (max-width: 760px) {
+  .app :is(.deskPage, .studioPage) > header > div:first-child {
+    width: 100%;
+    padding-left: 34px;
+  }
+  .noteBar > .spacer {
+    display: none;
+  }
+  .app .deskPage,
+  .app .studioPage {
+    padding: 16px;
+  }
+  .noteHeadBar .deskFolder {
+    width: calc(100% - 60px);
+  }
+  .noteHeadBar > .spacer {
+    display: none;
+  }
+}
+.noteShelf .searchBox,
+.noteChoices .searchBox {
+  flex: none;
+}
+.focusGoal {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.focusGoal progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent);
+}

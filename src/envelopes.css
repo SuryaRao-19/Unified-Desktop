@@ -1,0 +1,79 @@
+dialog:has(.envelopeList) {
+  width: min(550px, 94vw);
+}
+.envelopeList {
+  margin-top: 18px;
+  display: grid;
+  gap: 15px;
+}
+.allocationBanner {
+  padding: 20px;
+  border-radius: 15px;
+  background: linear-gradient(118deg, var(--soft), var(--tint));
+  border: 1px solid var(--ring);
+}
+.allocationBanner h2 {
+  font-size: 29px;
+  letter-spacing: -0.05em;
+  margin: 7px 0;
+}
+.allocationBanner .meter {
+  margin: 12px 0 8px;
+  background: var(--ring);
+}
+.envelopeList small {
+  line-height: 1.5;
+}
+.capList {
+  display: grid;
+  gap: 10px;
+  max-height: 38vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.capList:empty {
+  display: none;
+}
+.capItem {
+  --tone: #168468;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 16px;
+}
+.capItem.over {
+  --tone: #cc4561;
+}
+.capItem.near {
+  --tone: #b76c20;
+}
+.capItem header > b {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.capItem header span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 610;
+  color: color-mix(in srgb, var(--tone) 84%, var(--text));
+  background: color-mix(in srgb, var(--tone) 10%, var(--paper));
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+.capItem header span svg {
+  width: 13px;
+  height: 13px;
+}
+.capItem .meter {
+  margin: 8px 0;
+}
+.capItem .meter i {
+  background: var(--tone);
+}
+.app .homeExpenses .capAlert {
+  margin-top: 3px;
+  color: color-mix(in srgb, #d77232 74%, var(--text));
+  white-space: normal;
+  text-align: left;
+}

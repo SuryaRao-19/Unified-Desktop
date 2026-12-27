@@ -1,0 +1,57 @@
+dialog:has(.watchLog) {
+  width: min(580px, 95vw);
+}
+.watchLog {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+.watchLog .finder {
+  max-width: none;
+}
+.logTotals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--wash);
+  border: 1px solid var(--ring);
+  border-radius: 14px;
+  padding: 18px 12px;
+  gap: 10px;
+}
+.logTotals b {
+  display: block;
+  font-size: 21px;
+  margin-top: 4px;
+  letter-spacing: -0.04em;
+}
+.watchLog .eyebrow {
+  margin-top: 10px;
+}
+.logItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.logItem div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.logItem div small {
+  display: block;
+  margin-top: 4px;
+}
+.watchLog p {
+  color: var(--dim);
+  line-height: 1.6;
+}
+.quickMoney input[name="value"] {
+  font-size: 24px;
+  font-weight: 600;
+  height: 54px;
+  letter-spacing: -0.035em;
+}
+.quickMoney [role="alert"] {
+  color: #cf4858;
+}

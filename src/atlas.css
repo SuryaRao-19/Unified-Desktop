@@ -1,0 +1,932 @@
+.app .atlas {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.6vw, 42px);
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.app .atlas h1,
+.app .atlas h2,
+.app .atlas h3 {
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.app .atlas h1 {
+  font-size: 29px;
+}
+.app .atlas h2 {
+  font-size: 17px;
+}
+.atlasHeader h1 + small {
+  display: block;
+  margin-top: 6px;
+}
+.atlasHeader button[aria-pressed="true"],
+.atlasBack {
+  color: var(--ink);
+  background: var(--soft);
+}
+.atlasTools input[type="date"] {
+  width: auto;
+}
+.atlasTools .searchBox {
+  max-width: 280px;
+}
+.atlasTabs {
+  display: flex;
+  background: var(--side);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.atlasTabs button {
+  min-height: 30px;
+  font-size: 12px;
+  padding: 5px 12px;
+  color: var(--dim);
+}
+.atlasTabs button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 5px #12163818;
+}
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+  gap: 18px;
+}
+.app .projectCard,
+.atlasPanel,
+.atlasBlank,
+.reviewMetrics button {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 22px;
+  background: var(--paper);
+  box-shadow: 0 6px 20px #151d4207;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app .projectCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 11px;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--project) 10%, transparent),
+      transparent 73%
+    ),
+    var(--paper);
+  white-space: normal;
+}
+.app .projectCard:hover,
+.reviewMetrics button:hover {
+  border-color: var(--project);
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--project) 10%, transparent);
+}
+.folderTile {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--project);
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.folderTile svg {
+  width: 22px;
+  height: 22px;
+}
+.projectCard h2 {
+  margin-top: 7px !important;
+}
+.projectCard p,
+.atlasPanel p,
+.atlasBlank p {
+  color: var(--dim);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 450;
+}
+.projectCard p {
+  flex: 1;
+  min-height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.projectCard small,
+.projectHero span,
+.projectHero small,
+.reviewMetrics span,
+.reviewFacts span,
+.chartLegend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.projectCard small svg {
+  width: 14px;
+}
+.lateBadge {
+  border-radius: 20px;
+  background: #d4594815;
+  color: #cd594f;
+  padding: 5px 10px;
+}
+.projectTrack {
+  height: 6px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--line);
+}
+.projectTrack span {
+  background: var(--project);
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.projectSwatch {
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: white;
+  padding: 0;
+}
+.projectHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, var(--project) 44%, #0e1731),
+    color-mix(in srgb, var(--project) 84%, #111737)
+  );
+  color: #fff;
+  padding: 30px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 22px;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.projectHero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse 60% 170% at 103% 155%,
+    transparent 0 14px,
+    #ffffff17 15px,
+    transparent 16px
+  );
+  z-index: -1;
+}
+.app .projectHero h1 {
+  font-size: clamp(26px, 3vw, 40px);
+  margin: 10px 0;
+}
+.projectHero p {
+  max-width: 640px;
+  line-height: 1.6;
+  color: #ffffffde;
+}
+.projectHero .line {
+  gap: 20px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.projectHero small {
+  color: white;
+}
+.projectRing {
+  flex: none;
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(white var(--angle), #ffffff30 0);
+  display: grid;
+  place-items: center;
+}
+.projectRing b {
+  display: grid;
+  place-items: center;
+  width: 86%;
+  height: 86%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--project) 73%, #111737);
+  font-size: 23px;
+}
+.atlasColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.atlasStack,
+.projectBooking {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.atlasPanel > .line:first-child,
+.atlasPanel > .atlasTabs {
+  margin-bottom: 15px;
+}
+.atlasPanel > .atlasTabs {
+  width: fit-content;
+}
+.atlasBlank {
+  text-align: center;
+  padding: 64px 20px;
+}
+.atlasBlank > svg {
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+}
+.app .atlasRow,
+.app .projectChoice {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 13px 3px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 0;
+  font-size: 13px;
+}
+.atlasRow > span,
+.projectChoice > span,
+.app .markEdit {
+  flex: 1;
+  min-width: 0;
+}
+.app .markEdit {
+  display: grid;
+  justify-content: stretch;
+  text-align: left;
+  white-space: normal;
+  padding: 3px;
+  gap: 0;
+}
+.atlasRow span small,
+.markEdit small,
+.projectChoice small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 450;
+}
+.atlasPanel > h2:first-child {
+  margin-bottom: 14px;
+}
+.atlasRow > svg {
+  color: var(--ink);
+}
+.atlasRow input,
+.projectChoice input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.rollList {
+  max-height: 40vh;
+  overflow: auto;
+}
+.reviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 12px;
+}
+.app .reviewMetrics button {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 18px 15px;
+  white-space: normal;
+}
+.reviewMetrics button[aria-pressed="true"] {
+  border-color: var(--project);
+  background: color-mix(in srgb, var(--project) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--project);
+}
+.reviewMetrics span {
+  font-size: 13px;
+}
+.reviewMetrics span svg {
+  color: var(--project);
+}
+.reviewMetrics strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.reviewMetrics small,
+.reviewGraph small {
+  font-size: 11px;
+  letter-spacing: normal;
+}
+.reviewFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 13px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 12px;
+}
+.app .breakdown h3 {
+  font-size: 14px;
+  margin: 20px 0 10px;
+}
+.breakdown .reviewFacts:last-child {
+  overflow-wrap: anywhere;
+}
+.chartLegend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--project);
+}
+.chartLegend i:last-child {
+  background: color-mix(in srgb, var(--project) 25%, var(--paper));
+}
+.reviewGraph {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(62px, 1fr));
+  gap: 5px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.app .reviewGraph button {
+  display: grid;
+  grid-template-rows: auto 155px auto;
+  grid-template-columns: 100%;
+  gap: 9px;
+  padding: 10px 2px;
+  white-space: normal;
+  font-size: 11px;
+  text-align: center;
+}
+.reviewGraph button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--project) 10%, var(--paper));
+}
+.reviewGraph button > div {
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    to top,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.reviewGraph button span {
+  width: 27%;
+  max-width: 27px;
+  min-height: 2px;
+  background: var(--project);
+  border-radius: 5px 5px 0 0;
+}
+.reviewGraph button span + span {
+  background: color-mix(in srgb, var(--project) 25%, var(--paper));
+}
+.reviewHelp {
+  line-height: 1.65;
+}
+.app .scenePicks {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.app aside nav .active {
+  background: linear-gradient(
+    95deg,
+    var(--soft),
+    color-mix(in srgb, var(--accent) 5%, var(--paper))
+  );
+  box-shadow: inset 3px 0 var(--accent);
+}
+.app .homePage .greeting {
+  box-shadow:
+    0 7px 18px #1927490a,
+    inset 0 0 0 1px var(--line);
+}
+@media (max-height: 850px) {
+  .app aside nav button {
+    min-height: 34px;
+    height: 34px;
+  }
+  .app aside .navLabel {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 1110px) {
+  .atlasColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlasStack {
+    gap: 14px;
+  }
+  .reviewMetrics {
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .app .scenePicks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .projectHero {
+    padding: 20px;
+  }
+  .projectRing {
+    width: 66px;
+  }
+  .projectRing b {
+    font-size: 16px;
+  }
+  .atlasPanel {
+    padding: 14px;
+  }
+  .atlasTools .searchBox {
+    max-width: 100%;
+  }
+  .atlasHeader {
+    gap: 7px;
+  }
+  .app .atlas h1 {
+    font-size: 23px;
+  }
+}
+.app .atlas {
+  flex: none;
+}
+.app .projectCard .line {
+  width: 100%;
+}
+.app .reviewGraph button > div {
+  height: 155px;
+}
+.app .reviewGraph button[aria-pressed="true"] {
+  color: var(--text);
+}
+.app .reviewGraph button[aria-pressed="true"] small {
+  font-weight: 700;
+  color: var(--ink);
+}
+.app .projectGrid .projectCard h2 {
+  font-size: 20px;
+}
+.app .projectCard .spacer {
+  flex: 1 1 auto;
+}
+.app .atlas .searchBox input {
+  width: 100%;
+}
+.app .atlas .searchBox {
+  flex: 0 1 230px;
+}
+.horizon h2 + small {
+  display: block;
+  margin-top: 5px;
+}
+.horizonScroll {
+  overflow: auto;
+  max-height: 420px;
+}
+.horizonGrid {
+  display: grid;
+  grid-template-columns: 155px repeat(14, minmax(44px, 1fr));
+  min-width: 771px;
+  gap: 3px;
+  align-items: stretch;
+}
+.horizonGrid > small {
+  align-self: center;
+  padding: 8px;
+}
+.horizonGrid > button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0;
+  font-variant-numeric: tabular-nums;
+}
+.horizonGrid button[aria-current="date"] {
+  color: var(--ink);
+  background: var(--soft);
+}
+.horizonGrid button[aria-current="date"] small {
+  color: inherit;
+}
+.horizonGrid button small {
+  font-size: 10px;
+}
+.horizonGrid button.rowName {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
+  justify-content: flex-start;
+  flex-direction: row;
+  padding: 8px;
+  gap: 9px;
+}
+.rowName i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex: none;
+}
+.rowName span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.horizonGrid .timelineCell {
+  background: var(--side);
+  min-height: 39px;
+  opacity: 1;
+  padding: 0;
+}
+.timelineCell span {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--project) 16%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--project) 32%, var(--paper));
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+.timelineCell span svg {
+  width: 12px;
+}
+.timelineCell:hover span {
+  background: var(--project);
+  color: white;
+}
+.app .horizonGrid .rowName:hover {
+  color: var(--ink);
+}
+.projectPins {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px;
+}
+.projectPins > small {
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.projectPins button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 40px;
+  gap: 9px;
+}
+.projectPins button:hover {
+  border-color: var(--project);
+}
+.projectPins button b {
+  overflow: hidden;
+  max-width: 200px;
+  text-overflow: ellipsis;
+  font-weight: 580;
+}
+.projectPins button i {
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--project) var(--amount), var(--line) 0);
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.projectPins i:after {
+  content: "";
+  border-radius: 50%;
+  background: var(--paper);
+  width: 11px;
+  height: 11px;
+}
+.projectPins span {
+  font-size: 11px;
+  color: var(--dim);
+}
+.goalBands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+.app .goalBands button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: grid;
+  justify-content: stretch;
+  border-radius: 15px;
+  text-align: left;
+}
+.goalBands .line svg {
+  color: var(--project);
+}
+.goalBands .line {
+  gap: 7px;
+}
+.app .goalBands button:hover {
+  border-color: var(--project);
+}
+.app .atlasPanel,
+.app .atlasBlank {
+  display: block;
+}
+.app .atlasPanel > .line {
+  width: 100%;
+}
+.atlasPanel > .taskRow {
+  width: 100%;
+}
+.atlasPanel > small + .atlasRow,
+.reviewFacts + .atlasRow {
+  margin-top: 12px;
+}
+.app .projectChoice {
+  flex-direction: row;
+}
+.app .projectChoice span {
+  display: block;
+  text-align: left;
+}
+.projectBooking .projectChoice {
+  margin: -6px 0;
+}
+.app .atlasPanel .taskDetails {
+  flex-wrap: wrap;
+}
+.app .atlasPanel .taskName {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app .atlasPanel .taskRow .taskTop {
+  min-width: 0;
+}
+.app .atlasTools input[type="date"] {
+  width: auto;
+}
+.app .reviewMetrics strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.app .reviewGraph b {
+  overflow-wrap: anywhere;
+}
+.app .horizonScroll {
+  width: 100%;
+  scrollbar-width: thin;
+}
+.app .horizonGrid > small {
+  background: var(--paper);
+}
+.app .horizonGrid > button:first-of-type {
+  margin-left: 0;
+}
+.app .reviewHelp {
+  display: block;
+  margin-top: 16px;
+}
+.app .projectHero,
+.app .reviewPage .atlasPanel {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .app .atlasHeader .spacer {
+    display: none;
+  }
+  .app .atlasHeader {
+    justify-content: flex-start;
+  }
+  .app .atlasHeader > div:first-child {
+    width: 100%;
+  }
+  .app .atlasHeader h1 {
+    padding-left: 34px;
+  }
+  .app .atlasHeader .atlasBack {
+    margin-left: 30px;
+  }
+  .app .atlasHeader h1 + small {
+    padding-left: 34px;
+  }
+  .app .atlasTools .searchBox {
+    flex: 1 1 160px;
+  }
+  .app .atlasTools .spacer {
+    display: none;
+  }
+}
+.app .atlasPanel:has(.taskRow) {
+  container-type: inline-size;
+}
+.app .atlasPanel .taskDetails {
+  max-width: 55%;
+}
+@container (max-width:570px) {
+  .app .atlasPanel .taskRow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 4px;
+    gap: 5px;
+  }
+  .app .atlasPanel .taskDetails {
+    max-width: 100%;
+    padding-left: 29px;
+    gap: 10px;
+  }
+}
+.app .homePage > header .line {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .app .homePage > header .line:last-child {
+    gap: 6px;
+  }
+  .app .homePage > header .line .outline {
+    font-size: 12px;
+    gap: 5px;
+    padding: 6px 9px;
+  }
+  .app .homePage > header kbd {
+    display: none;
+  }
+  .app .homePage > header .line .outline svg {
+    width: 14px;
+  }
+  .app .atlas .reviewGraph {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+  }
+  .app .reviewGraph button {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .app .reviewGraph button small {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .app .reviewGraph button > div {
+    gap: 2px;
+  }
+}
+.app .trendView > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: none;
+}
+.app .trendView > div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 4px 0 14px;
+}
+.app .trendView button {
+  white-space: normal;
+  display: grid;
+  min-width: 0;
+  justify-content: stretch;
+  padding: 8px 1px;
+  gap: 6px;
+  line-height: 1.35;
+  font-size: 12px;
+}
+.trendView button:hover {
+  background: var(--soft);
+}
+.trendView button:last-child {
+  background: var(--soft);
+  color: var(--ink);
+}
+.trendView button small {
+  font-size: 11px;
+}
+.app .reviewGraph {
+  margin-top: 10px;
+}
+.app .reviewGraph b,
+.app .trendView strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 620px) {
+  .app .trendView button {
+    font-size: 10px;
+  }
+  .app .trendView button small {
+    font-size: 10px;
+  }
+}
+.app .projectList {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.app .projectList .projectCard {
+  display: grid;
+  grid-template-columns: 88px minmax(130px, 1fr) minmax(145px, 1fr) minmax(
+      225px,
+      1fr
+    );
+  grid-template-rows: auto auto;
+  padding: 15px 18px;
+  gap: 5px 22px;
+  align-items: center;
+}
+.app .projectList .projectCard > .line:first-child {
+  grid-row: 1 / span 2;
+  gap: 4px;
+}
+.projectList .projectCard > .line:first-child > svg:last-child,
+.projectList .lateBadge {
+  display: none;
+}
+.app .projectList .projectCard h2 {
+  font-size: 16px;
+  margin: 0 !important;
+}
+.app .projectList .projectCard p {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 0;
+  -webkit-line-clamp: 1;
+}
+.projectList .projectCard .projectTrack {
+  grid-column: 3;
+  grid-row: 2;
+}
+.projectList .projectCard > .line:last-child {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+@media (max-width: 1020px) {
+  .app .projectList .projectCard {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(100px, 1fr);
+    gap: 8px;
+  }
+  .projectList .projectCard > .line:last-child {
+    grid-column: 2 / span 2;
+    grid-row: 3;
+  }
+  .projectList .projectCard > .line:first-child > svg {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .app .projectList .projectCard {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 14px;
+  }
+  .projectList .folderTile {
+    width: 32px;
+    height: 32px;
+  }
+  .projectList .projectCard > .line,
+  .projectList .projectCard .projectTrack {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+  }
+  .projectList .projectCard > .line:first-child {
+    grid-column: 1;
+  }
+  .projectList .projectCard > .line:last-child {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+  }
+}

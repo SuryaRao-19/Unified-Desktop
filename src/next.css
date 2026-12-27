@@ -1,0 +1,91 @@
+.nextStack {
+  display: grid;
+  margin-top: 20px;
+  gap: 16px;
+}
+.nextStack header {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.nextStack p,
+.nextStack small {
+  line-height: 1.55;
+}
+.nextStack h3 {
+  margin-top: 5px;
+}
+.billItem,
+.reportHero,
+.nextLine {
+  background: var(--wash);
+  border: 1px solid var(--ring);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.reportHero h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+.reportHero p {
+  color: var(--dim);
+  font-size: 13px;
+}
+.nextLine {
+  white-space: normal;
+  text-align: left;
+  justify-content: space-between;
+}
+.billItem header {
+  font-size: 15px;
+}
+.billItem .line {
+  margin-top: 10px;
+}
+.dueBadge {
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 2px 6px;
+}
+.orderList .line {
+  padding: 3px 0;
+}
+.orderList .line:nth-child(3) {
+  border-top: 1px solid var(--line);
+}
+.homePage.condensed {
+  gap: 10px;
+  padding-top: 16px;
+}
+.condensed .greeting > div {
+  padding: 15px 24px;
+}
+.condensed .greeting h2 {
+  font-size: 24px;
+  margin: 5px 0 10px;
+}
+.condensed .homeCard {
+  padding: 10px 14px;
+  gap: 6px;
+}
+.condensed .agendaEntry,
+.condensed .compactTask {
+  padding-block: 4px;
+}
+.condensed .dateRail {
+  padding-block: 4px;
+}
+.importChoices {
+  max-height: 35vh;
+  overflow: auto;
+}
+.importChoices label {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.importChoices small {
+  display: block;
+  margin-top: 4px;
+}

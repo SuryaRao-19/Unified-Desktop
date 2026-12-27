@@ -1,0 +1,162 @@
+dialog:has(.reflections) {
+  width: min(670px, 96vw);
+}
+.reflections {
+  display: grid;
+  gap: 15px;
+  margin-top: 14px;
+}
+.reflections > * {
+  min-width: 0;
+}
+.journalTotals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border-radius: 15px;
+  padding: 18px;
+  background: var(--wash);
+  border: 1px solid var(--ring);
+}
+.journalTotals strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.reflectionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.reflectionGrid h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.moodCalendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.moodCalendar small {
+  text-align: center;
+  font-size: 11px;
+}
+.moodCalendar button {
+  font-size: 12px;
+  min-height: 0;
+  height: 29px;
+  padding: 0;
+  background: var(--side);
+}
+.moodCalendar .hasMood {
+  background: color-mix(in srgb, var(--shade) 20%, var(--paper));
+  color: color-mix(in srgb, var(--shade) 65%, var(--text));
+  font-weight: 680;
+}
+.moodCalendar button:hover:not(:disabled) {
+  outline: 1px solid var(--ink);
+}
+.moodBars {
+  display: grid;
+}
+.moodBars button {
+  display: grid;
+  grid-template-columns: 67px 1fr 22px;
+  gap: 8px;
+  text-align: left;
+  font-size: 12px;
+  padding: 0 5px;
+}
+.moodBars b {
+  text-align: right;
+}
+.moodBars button > i,
+.moodBars button > i > i {
+  width: 100%;
+  border: 0;
+  height: 8px;
+  display: block;
+  background: var(--side);
+  border-radius: 12px;
+}
+.moodBars button > i > i {
+  background: var(--shade);
+}
+.reflections [aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--ink);
+}
+.reflectionTags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-height: 80px;
+  overflow: auto;
+}
+.reflectionTags button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 27px;
+  height: auto;
+  font-size: 12px;
+  border-radius: 14px;
+  padding: 5px 10px;
+}
+.reflectionResults {
+  display: grid;
+  max-height: 155px;
+  overflow: auto;
+  gap: 4px;
+}
+.reflectionResults button {
+  min-width: 0;
+  justify-content: start;
+  text-align: left;
+  gap: 12px;
+  padding-inline: 7px;
+}
+.reflectionResults span {
+  min-width: 0;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.reflectionResults i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.reflectionResults small {
+  width: 47px;
+  flex: none;
+}
+.reflectionResults svg {
+  color: var(--ink);
+  width: 14px;
+}
+.reflectionResults p {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.reflections > small {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  line-height: 1.45;
+}
+@media (max-width: 620px) {
+  .journalTotals,
+  .reflectionGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reflectionGrid {
+    grid-template-columns: 1fr;
+  }
+  .reflections {
+    gap: 12px;
+  }
+}

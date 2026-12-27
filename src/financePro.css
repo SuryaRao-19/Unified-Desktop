@@ -1,0 +1,399 @@
+.app .ledger {
+  max-width: 1640px;
+}
+.financeTabs {
+  display: flex;
+  gap: 5px;
+  padding: 5px 6px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-surface);
+  border-radius: 14px;
+  align-items: center;
+}
+.financeTabs button {
+  color: var(--dim);
+  gap: 7px;
+  min-height: 35px;
+  padding-inline: 14px;
+}
+.financeTabs button.selected {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 630;
+}
+.financeTabs button svg {
+  height: 16px;
+  width: 16px;
+}
+.assetsPage,
+.accountStack,
+.assetStack,
+.assetCard,
+.bookRoom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.worthHero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  align-items: center;
+  gap: 15px;
+  padding: 26px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #191c36, #393769 64%, #6554a7);
+  color: white;
+  box-shadow: var(--lift);
+}
+.worthHero::after {
+  content: "";
+  width: 460px;
+  height: 430px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 10px,
+    #ffffff15 10px 11px
+  );
+  position: absolute;
+  right: -160px;
+  bottom: -285px;
+  z-index: -1;
+}
+.worthHero > div {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.worthHero small,
+.worthHero span {
+  color: #e6e4ff;
+  font-size: 12px;
+}
+.worthHero svg {
+  color: #d8d6ff;
+  margin-bottom: 6px;
+  width: 21px;
+  height: 21px;
+}
+.worthHero b {
+  font-size: 19px;
+  font-weight: 590;
+}
+.app .worthHero h2 {
+  font-size: clamp(24px, 2.4vw, 38px);
+  letter-spacing: -0.05em;
+}
+.assetColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.assetCard,
+.bookRoom {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: var(--shadow-surface);
+  padding: 20px;
+}
+.assetCard h3,
+.assetCard header,
+.assetRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.assetCard h3 {
+  font-size: 16px;
+  letter-spacing: -0.035em;
+}
+.assetCard h3 svg,
+.moneyGlyph,
+.bookEmpty svg {
+  color: var(--ink);
+}
+.assetCard header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.assetCard p,
+.bookEmpty p {
+  color: var(--dim);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 13px;
+}
+.assetCard small,
+.assetRow small {
+  display: block;
+  line-height: 1.5;
+}
+.assetRow {
+  font-size: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.assetRow .stretch {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.assetRow .stretch small {
+  margin-top: 3px;
+}
+.moneyGlyph {
+  height: 36px;
+  width: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  flex: none;
+}
+.assetRow button {
+  padding-inline: 5px;
+}
+.assetRow .line {
+  gap: 0;
+}
+.assetRow b,
+.pivotRow b {
+  font-weight: 610;
+}
+.progressLine {
+  margin: 10px 0 6px;
+  border-radius: 10px;
+  background: var(--side);
+  height: 7px;
+}
+.progressLine span {
+  display: block;
+  border-radius: inherit;
+  background: var(--series, var(--accent));
+  height: 100%;
+}
+.pivotRow {
+  padding: 8px;
+  border-radius: 10px;
+}
+.pivotRow:hover {
+  background: var(--tint);
+}
+.pivotRow header {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.pivotRow b:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--series);
+}
+.reportRing {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+  align-self: center;
+}
+.reportRing > div {
+  width: 74%;
+  height: 74%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 50%;
+  font-weight: 640;
+}
+.bookEmpty {
+  padding: 72px 20px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+}
+.bookEmpty > svg {
+  width: 40px;
+  height: 40px;
+}
+.bookEmpty p {
+  max-width: 410px;
+}
+.sheetTabs {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.bookRoom select {
+  max-width: 230px;
+}
+.bookFormula > b {
+  min-width: 46px;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 9px;
+  border-radius: 8px;
+  text-align: center;
+}
+.bookFormula > input {
+  flex: 1;
+  min-width: 130px;
+  font-family: monospace;
+}
+.bookFormula label {
+  flex-direction: row;
+}
+.bookFormula label input {
+  width: 90px;
+}
+.bookGrid {
+  max-height: 52vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.bookGrid table {
+  width: 100%;
+  table-layout: auto;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+.app .bookGrid :is(th, td) {
+  padding: 0 9px;
+  text-align: left;
+  background: var(--paper);
+  min-width: 128px;
+  height: 32px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  position: relative;
+}
+.app .bookGrid th {
+  background: var(--side);
+  font-size: 12px;
+  text-align: center;
+  color: var(--dim);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.app .bookGrid th:first-child {
+  min-width: 44px;
+  left: 0;
+  z-index: 4;
+}
+.app .bookGrid tbody th:first-child {
+  top: auto;
+  z-index: 2;
+}
+.app .bookGrid td:nth-child(2) {
+  position: sticky;
+  left: 44px;
+  z-index: 1;
+}
+.app .bookGrid th:nth-child(2) {
+  left: 44px;
+  z-index: 4;
+}
+.bookGrid td span {
+  display: block;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app .bookGrid td.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.app .bookGrid td.hot {
+  background: color-mix(in srgb, #fa984b 23%, var(--paper));
+}
+.app .bookGrid td.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--tint);
+}
+.fillHandle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  bottom: 0;
+  right: 0;
+  background: var(--accent);
+  cursor: crosshair;
+}
+.app .ledger .rowTools {
+  min-width: 68px;
+  white-space: nowrap;
+}
+.app .ledger .rowTools button {
+  width: 29px;
+  padding: 0;
+  min-height: 29px;
+}
+.app .ledger .rowTools .hasReceipt {
+  background: var(--soft);
+  color: var(--ink);
+}
+.receiptPreview {
+  max-width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--side);
+  border-radius: 10px;
+}
+.previewRows {
+  max-height: 35vh;
+  overflow: auto;
+}
+@media (max-width: 1100px) {
+  .assetColumns {
+    grid-template-columns: 1fr;
+  }
+  .worthHero {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .financeTabs button {
+    padding-inline: 8px;
+  }
+  .assetCard {
+    padding: 15px;
+  }
+}
+@media (max-width: 620px) {
+  .worthHero {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+  }
+  .assetRow {
+    flex-wrap: wrap;
+  }
+  .financeTabs button {
+    font-size: 12px;
+  }
+  .moneyGlyph {
+    display: none;
+  }
+  .bookRoom {
+    padding: 10px;
+  }
+  .bookGrid {
+    max-width: 100%;
+  }
+}

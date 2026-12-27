@@ -1,0 +1,700 @@
+/* Shared desktop surfaces */
+.app {
+  --lift: 0 1px 2px #13183406, 0 8px 28px #19254a05;
+  --muted: color-mix(in srgb, var(--text) 75%, var(--paper));
+  --tint: color-mix(in srgb, var(--accent) 5%, var(--paper));
+  --ring: color-mix(in srgb, var(--accent) 22%, var(--line));
+  --wash: linear-gradient(120deg, var(--tint), var(--paper) 75%);
+  font-feature-settings: "cv11", "ss01";
+}
+.app:not(.dark) {
+  --side: #f6f7fb;
+  --text: #202335;
+  --line: #e7e8ef;
+  --dim: #656a7e;
+  --ink: color-mix(in srgb, var(--accent) 89%, #17132d);
+}
+.dark {
+  --lift: 0 2px 8px #100d2019;
+}
+.sr {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+}
+aside {
+  background: linear-gradient(
+    to bottom,
+    var(--tint),
+    var(--side) 22%,
+    var(--side) 80%,
+    var(--tint)
+  );
+  width: 238px;
+  padding-inline: 16px;
+}
+.brand > svg:first-child {
+  filter: drop-shadow(
+    0px 3px 5px color-mix(in srgb, var(--accent) 18%, transparent)
+  );
+}
+.brand {
+  font-size: 21px;
+}
+aside nav button,
+aside .bottom button {
+  letter-spacing: -0.02em;
+  font-weight: 520;
+}
+aside nav button:not(.active),
+aside .bottom button:not(.active, .clear) {
+  color: var(--muted);
+}
+aside .active,
+aside .active:hover {
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 3px 7px #13183508;
+  font-weight: 635;
+}
+.primary,
+.chosen {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 91%, white),
+    var(--accent)
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff35,
+    0 2px 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.primary:hover,
+.chosen:hover {
+  background: var(--accent);
+}
+.primary:active {
+  transform: translateY(1px);
+}
+input,
+textarea,
+button,
+select {
+  accent-color: var(--accent);
+}
+select,
+.outline,
+.primary {
+  font-size: 13px;
+  font-weight: 560;
+  border-radius: 9px;
+}
+.outline:hover,
+select:hover {
+  border-color: var(--ring);
+  background-color: var(--tint);
+}
+dialog {
+  border-radius: 20px;
+  width: min(465px, 95vw);
+  border: 1px solid var(--line);
+}
+dialog section {
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #1417324a;
+  backdrop-filter: blur(4px);
+}
+dialog header h2 {
+  font-size: 18px;
+}
+aside .weeks button {
+  font-variant-numeric: tabular-nums;
+}
+.weeks .current:not(.chosen) {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.filters button[aria-pressed="false"] {
+  color: var(--dim);
+}
+aside .clear {
+  height: 28px;
+  min-height: 28px;
+  justify-content: center;
+  border-radius: 7px;
+  margin: 2px 0;
+  background: var(--soft);
+}
+.live {
+  letter-spacing: 0.01em;
+}
+main:has(> .content) {
+  background: linear-gradient(145deg, var(--paper), var(--side));
+}
+article,
+.stats article {
+  background-color: var(--paper);
+  box-shadow: var(--lift);
+}
+h1 {
+  font-weight: 680;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-weight: 650;
+}
+input:not([type="checkbox"]),
+textarea {
+  font-weight: 440;
+}
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--dim) 70%, var(--paper));
+}
+.eyebrow {
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 690;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: appear 0.15s ease-out;
+  }
+  main > .content,
+  .desk,
+  .notebook {
+    animation: appear 0.2s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+/* Scheduling */
+.toolbar {
+  min-height: 82px;
+  padding-inline: 24px;
+  gap: 9px;
+}
+.toolbar h1 {
+  font-size: 23px;
+}
+.calRange {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+}
+.toolbar .arrows {
+  gap: 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  height: 35px;
+  background: var(--paper);
+}
+.toolbar .arrows button {
+  color: var(--text);
+}
+.planningTools {
+  gap: 4px;
+}
+.find {
+  color: var(--ink);
+  background: var(--tint);
+  font-size: 12px;
+}
+.planningTools .icon {
+  width: 34px;
+  height: 34px;
+}
+.daynames {
+  min-height: 71px;
+}
+.daynames button {
+  gap: 9px;
+}
+.daynames b {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+.daynames button.current b {
+  border-radius: 12px;
+}
+.daynames small {
+  letter-spacing: 0.02em;
+}
+.axis small {
+  font-variant-numeric: tabular-nums;
+}
+.column {
+  background-image: repeating-linear-gradient(
+    transparent 0 35px,
+    color-mix(in srgb, var(--line) 38%, transparent) 35px 36px,
+    transparent 36px 71px,
+    var(--line) 71px 72px
+  );
+}
+.column.today {
+  background-color: color-mix(in srgb, var(--soft) 35%, transparent);
+}
+.slot {
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--color) 15%, var(--paper)),
+    color-mix(in srgb, var(--color) 10%, var(--paper))
+  );
+  border: 1px solid color-mix(in srgb, var(--color) 17%, var(--paper));
+  border-left: 3px solid var(--color);
+  border-radius: 8px;
+  padding: 8px 8px;
+  transition: box-shadow 0.16s;
+}
+.slot:hover {
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--color) 16%, transparent);
+  z-index: 1;
+}
+.slot b {
+  font-weight: 665;
+  font-size: 12.5px;
+  letter-spacing: -0.02em;
+}
+.slot span {
+  font-size: 11.3px;
+  font-weight: 500;
+}
+.slot .placeText {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+.placeText svg {
+  width: 12px;
+  height: 12px;
+}
+.slot > .lucide {
+  height: 12px;
+  width: 12px;
+}
+.slot b svg {
+  height: 10px;
+  width: 10px;
+}
+.marker {
+  background: #ed5466;
+}
+.allDay {
+  display: grid;
+  grid-template-columns: 68px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  max-height: 105px;
+  overflow: auto;
+}
+.allDay > div {
+  border-left: 1px solid var(--line);
+  padding: 4px 3px;
+}
+.allDay .chip {
+  margin: 1px 0;
+}
+.allDay small {
+  font-size: 11px;
+  text-align: center;
+  padding: 8px 2px;
+}
+.eventForm {
+  gap: 12px;
+  margin-top: 12px;
+}
+.eventForm .eventTitle input {
+  border: none;
+  box-shadow: none;
+  background: var(--side);
+  padding: 12px;
+  height: 47px;
+  font-size: 18px;
+  font-weight: 625;
+  letter-spacing: -0.03em;
+}
+.colorChoice {
+  gap: 4px;
+}
+.colorChoice button {
+  font-size: 11px;
+  gap: 4px;
+  padding: 0 5px;
+  min-height: 29px;
+  color: var(--muted);
+}
+.colorChoice i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.colorChoice button[aria-pressed="true"] {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--color);
+  background: color-mix(in srgb, var(--color) 10%, var(--paper));
+}
+.tick {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: end;
+  height: 35px;
+  cursor: pointer;
+}
+.tick input {
+  width: 15px;
+  height: 15px;
+}
+.eventForm .line .tick {
+  height: 22px;
+}
+.eventForm small {
+  font-size: 12px;
+}
+.eventForm .place {
+  position: relative;
+}
+.eventForm .place svg {
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  color: var(--dim);
+}
+.eventForm .place input {
+  padding-left: 36px;
+}
+.eventForm textarea {
+  height: 54px;
+}
+.eventForm footer .copy {
+  order: -1;
+  padding: 5px;
+  color: var(--dim);
+}
+.conflict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  padding: 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, #e8a63d 16%, var(--paper));
+}
+.gapForm,
+.gaps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+.gaps {
+  max-height: 34vh;
+  overflow: auto;
+  gap: 6px;
+  margin: 0;
+}
+.gaps button,
+.example {
+  justify-content: start;
+  font-weight: 480;
+  gap: 10px;
+  min-height: 42px;
+  background: var(--side);
+  font-size: 12px;
+  color: var(--muted);
+}
+.gaps button:hover,
+.example:hover {
+  background: var(--soft);
+}
+.gaps button svg,
+.example svg {
+  color: var(--ink);
+}
+.gaps button svg:last-child {
+  margin-left: auto;
+}
+.quickResult {
+  background: var(--wash);
+}
+@media (max-width: 1180px) {
+  .toolbar {
+    padding-inline: 14px;
+    gap: 6px;
+  }
+  .find span {
+    display: none;
+  }
+  .find {
+    padding: 0 8px;
+  }
+  .planningTools {
+    gap: 0;
+  }
+  .daynames button {
+    gap: 3px;
+  }
+  .slot {
+    padding: 5px;
+  }
+  .slot b {
+    font-size: 11.5px;
+  }
+  .slot span {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 1060px) {
+  .toolbar h1 {
+    font-size: 19px;
+  }
+  .toolbar select {
+    max-width: 100px;
+  }
+  .daynames {
+    min-height: 64px;
+  }
+  .toolbar .arrows .icon {
+    min-width: 24px;
+  }
+  .toolbar .primary {
+    padding-inline: 9px;
+  }
+  .calRange {
+    font-size: 10.5px;
+  }
+  .toolbar .spacer {
+    display: none;
+  }
+  .toolbar {
+    justify-content: flex-start;
+  }
+  .planningTools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 850px) {
+  .allDay {
+    grid-template-columns: 45px;
+  }
+}
+@media (max-width: 700px) {
+  .toolbar {
+    justify-content: center;
+    padding: 10px 8px !important;
+    gap: 6px;
+  }
+  .toolbar > div:first-child {
+    margin-left: 40px;
+  }
+  .planningTools {
+    margin-left: 0;
+  }
+  .daynames b {
+    font-size: 16px;
+    width: 28px;
+    height: 28px;
+  }
+  .daynames .current b {
+    border-radius: 9px;
+  }
+  .slot {
+    padding: 2px;
+  }
+  .slot b {
+    font-size: 10px;
+  }
+  .eventForm .pair,
+  .gapForm .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.timeWorkspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.timeBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.daynames .picked b {
+  background: var(--soft);
+  color: var(--ink);
+}
+.dayPlan {
+  overflow: auto;
+  width: clamp(238px, 21vw, 300px);
+  background: var(--side);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 23px 18px;
+}
+.dayPlan h2 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+.dayPlan h3 {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.summaryTile {
+  display: flex;
+  flex-direction: column;
+  padding: 17px;
+  gap: 5px;
+  border-radius: 15px;
+  position: relative;
+  background: var(--wash);
+  border: 1px solid var(--ring);
+}
+.summaryTile b {
+  font-size: 24px;
+  font-weight: 640;
+  letter-spacing: -0.04em;
+}
+.summaryTile .lucide {
+  position: absolute;
+  right: 15px;
+  top: 19px;
+  color: var(--ink);
+}
+.dayPlan small {
+  font-size: 12px;
+}
+.dayPlan button {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  min-height: fit-content;
+  gap: 11px;
+  padding: 10px 9px;
+}
+.suggestion {
+  background: var(--soft);
+  color: var(--ink);
+}
+.suggestion .lucide:last-child {
+  margin-left: auto;
+}
+.suggestion span,
+.itinerary div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.suggestion b,
+.itinerary b {
+  font-size: 13px;
+  font-weight: 620;
+}
+.itinerary i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  align-self: flex-start;
+  flex: none;
+  margin-top: 5px;
+}
+.itinerary small,
+.agenda .row small {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.itinerary .lucide,
+.agenda .row .lucide {
+  height: 13px;
+  width: 13px;
+}
+.itinerary div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dayPlan .itinerary {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.itinerary:hover {
+  border-color: var(--color);
+}
+.agenda .row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 2fr auto;
+  text-align: left;
+  gap: 14px;
+  padding: 17px;
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: var(--lift);
+  border-block: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-radius: 10px;
+}
+.agenda .row:hover {
+  background: var(--side);
+}
+.agenda .row span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.agenda .row strong {
+  justify-self: end;
+  font-size: 11px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color) 16%, var(--paper));
+  padding: 5px 10px;
+  border-radius: 14px;
+}
+.agenda .row small {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.agenda {
+  gap: 11px;
+}
+@media (max-width: 1150px) {
+  .dayPlan {
+    width: 226px;
+    padding: 16px 12px;
+  }
+  .suggestion b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .dayPlan {
+    display: none;
+  }
+  .agenda .row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .agenda .row strong {
+    justify-self: start;
+  }
+}

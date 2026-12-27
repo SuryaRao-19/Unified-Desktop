@@ -1,0 +1,288 @@
+.app .noteHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 68px;
+  padding: 12px 24px;
+}
+.noteHead .icon {
+  color: var(--dim);
+}
+.noteHead .icon:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+.app .noteHead h1 {
+  font-size: 23px;
+  letter-spacing: -0.047em;
+}
+.app .noteHead .outline {
+  border-color: var(--ring);
+  background: var(--soft);
+  color: var(--ink);
+}
+.app .writing {
+  background: linear-gradient(var(--tint), var(--side) 62%);
+}
+.app .notebook .panorama {
+  height: clamp(138px, 20vh, 235px);
+}
+.app .writing .paper {
+  background: var(--paper);
+  margin: -46px auto 26px;
+  isolation: isolate;
+  width: min(900px, calc(100% - 52px));
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 21px clamp(20px, 2.6vw, 45px) 24px;
+  box-shadow: 0 12px 32px #22234808;
+  flex-shrink: 0;
+}
+.app .immersed .paper {
+  margin: 26px auto;
+}
+.journalBar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+  gap: 7px;
+  color: var(--ink);
+}
+.app .journalBar select {
+  max-width: 30%;
+  font-weight: 600;
+  color: var(--ink);
+  border: 0;
+  background: var(--soft);
+  box-shadow: none;
+}
+.journalBar .primary {
+  font-size: 12px;
+}
+.app .noteMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.app .noteMeta select {
+  width: auto;
+  min-width: 82px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.app .noteMeta label {
+  flex: 1;
+  min-width: 132px;
+}
+.app .notebook .typeBar {
+  gap: 3px;
+  padding-block: 6px;
+}
+.typeBar button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--ink);
+}
+.app .typeBar button:not(.icon) {
+  font-size: 12px;
+  padding-inline: 7px;
+}
+.app .notebook .history {
+  padding: 20px 17px;
+  gap: 13px;
+  background: var(--paper);
+  width: clamp(250px, 22vw, 322px);
+}
+.history > select {
+  background: var(--side);
+}
+.app .history .mini {
+  border: 1px solid var(--line);
+  background: var(--side);
+  padding: 10px;
+  border-radius: 15px;
+}
+.app .entryList button {
+  flex: none;
+  min-height: 76px;
+  border-radius: 12px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  margin-bottom: 7px;
+  align-items: start;
+  gap: 4px;
+}
+.app .entryList .active {
+  background: var(--soft);
+  border-color: var(--ring);
+}
+.app .entryList b {
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.app .entryList small {
+  font-size: 11px;
+}
+.app .notebook .saved {
+  font-size: 12px;
+}
+.app .notebook .saved [role="status"] {
+  color: color-mix(in srgb, #219478 78%, var(--text));
+}
+.app .notebook .saved [role="status"]:has(+ button:first-of-type) {
+  color: var(--ink);
+}
+.app .richSurface {
+  flex: 1;
+  min-width: 0;
+}
+.app .richSurface .readPage {
+  min-height: 215px;
+  outline: none;
+}
+.richSurface .line {
+  margin-bottom: 9px;
+  gap: 4px;
+}
+.app .richSurface .line button {
+  background: var(--side);
+}
+.recoveryText {
+  padding: 14px;
+  background: var(--side);
+  color: var(--ink);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.yearStory {
+  padding: 24px;
+  color: white;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at top right, #b47983, transparent 63%),
+    linear-gradient(115deg, #443978, #76558f);
+}
+.yearStory h2 {
+  font:
+    normal 34px Georgia,
+    serif;
+  margin: 0 0 6px;
+}
+.yearStory small {
+  color: #eee8ff;
+}
+.yearStory > div {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-top: 20px;
+  gap: 7px;
+  align-items: end;
+  text-align: center;
+  font-size: 11px;
+}
+.yearStory > div > span > span {
+  display: block;
+  background: linear-gradient(#ffdeb5, #f3d9ff99);
+  border-radius: 6px 6px 2px 2px;
+  margin-bottom: 7px;
+}
+.app .memory {
+  display: flex;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: var(--side);
+}
+.memory small,
+.memory b {
+  display: block;
+}
+.memory b {
+  margin-top: 6px;
+}
+.dropFile {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  background: var(--tint);
+  border: 1px dashed var(--ring);
+  border-radius: 14px;
+  padding: 22px;
+  cursor: pointer;
+  gap: 12px;
+}
+.dropFile svg {
+  color: var(--ink);
+  width: 28px;
+  height: 28px;
+}
+.privateFile {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: var(--side);
+  border-radius: 13px;
+}
+.privateFile img {
+  max-height: 220px;
+  object-fit: contain;
+  width: 100%;
+  border-radius: 9px;
+}
+.privateFile audio {
+  width: 100%;
+}
+.privateFile .line span {
+  overflow-wrap: anywhere;
+}
+.privateFile a {
+  color: var(--ink);
+}
+.app .journal article {
+  background: var(--paper);
+  border-color: var(--ring);
+}
+.app .journal article > small {
+  width: 100%;
+}
+@media (max-width: 1200px) {
+  .app .notebook .paper {
+    padding: 17px 20px;
+    width: calc(100% - 28px);
+  }
+  .app .noteHead {
+    padding-inline: 16px;
+  }
+  .app .noteHead h1 {
+    font-size: 20px;
+  }
+  .app .typeBar .icon {
+    width: 30px;
+  }
+}
+@media (max-width: 780px) {
+  .app .noteHead .spacer {
+    display: none;
+  }
+  .app .noteHead h1 {
+    width: 100%;
+  }
+  .app .notebook .history {
+    width: min(340px, 90vw);
+  }
+  .app .journalBar {
+    gap: 3px;
+  }
+  .app .journalBar .primary {
+    padding-inline: 7px;
+  }
+  .journalBar > svg {
+    display: none;
+  }
+}
