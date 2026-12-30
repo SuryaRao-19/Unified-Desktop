@@ -117,8 +117,8 @@ export async function openVault(record, password) {
 
 // Reauthenticate and rotate both keys. Previously exported copies keep their original password.
 export async function rotateVault(record, oldPassword, newPassword) {
-  if (newPassword.length < 12 || oldPassword === newPassword)
-    throw Error("Enter a new passphrase.");
+  if (!newPassword || oldPassword === newPassword)
+    throw Error("Enter a new password.");
   const { entries } = await openVault(record, oldPassword);
   const fresh = await createVault(newPassword);
   const next = { ...fresh.record, ...(await seal(fresh.key, entries)) };
@@ -152,7 +152,7 @@ export async function issueRecovery(record, password) {
   return { code, record: updated, key: fresh.key };
 }
 export async function recoverJournal(record, code, password) {
-  if (!record.recovery || password.length < 12)
+  if (!record.recovery || !password)
     throw Error("A recovery code and new password are required.");
   const { salt, wrapIv, wrapped } = record.recovery;
   return rotateVault(

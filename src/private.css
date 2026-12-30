@@ -23,24 +23,34 @@
   color: var(--ink);
 }
 .app .writing {
-  background: linear-gradient(var(--tint), var(--side) 62%);
-}
-.app .notebook .panorama {
-  height: clamp(138px, 20vh, 235px);
+  background: var(--paper);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
 }
 .app .writing .paper {
   background: var(--paper);
-  margin: -46px auto 26px;
+  margin: 0;
   isolation: isolate;
-  width: min(900px, calc(100% - 52px));
-  border: 1px solid var(--line);
-  border-radius: 21px;
-  padding: 21px clamp(20px, 2.6vw, 45px) 24px;
-  box-shadow: 0 12px 32px #22234808;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 18px clamp(22px, 3vw, 44px) 12px;
+  box-shadow: none;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 .app .immersed .paper {
-  margin: 26px auto;
+  margin: 0 auto;
+  max-width: 900px;
 }
 .journalBar {
   border-bottom: 1px solid var(--line);

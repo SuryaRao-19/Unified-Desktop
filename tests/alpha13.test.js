@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { initial, key, date, validate, empty } from "../src/model.js";
+import { initial, add, key, date, validate, empty } from "../src/model.js";
 import {
   projectInfo,
   projectPatch,
@@ -14,7 +14,63 @@ import { freshTask } from "../src/work.js";
 import { defaultWeek, propose, verifyPlan } from "../src/week.js";
 import { newHabit } from "../src/habits.js";
 const stamp = "2026-12-23";
-const seed = () => initial(date(stamp));
+const seed = () => ({
+  ...initial(date(stamp)),
+  events: [
+    {
+      id: "ev-1",
+      date: stamp,
+      start: 540,
+      end: 600,
+      title: "Morning run",
+      type: "Personal",
+      repeat: "Never",
+      alert: -1,
+      notes: "",
+    },
+  ],
+  tasks: [
+    {
+      ...freshTask(stamp, "Studio"),
+      id: "t-0",
+      title: "Review the design brief",
+      priority: "High",
+      status: "In progress",
+      steps: [
+        { title: "Gather references", done: true },
+        { title: "Outline next steps", done: false },
+      ],
+    },
+    {
+      ...freshTask(stamp, "Study"),
+      id: "t-1",
+      title: "Prepare for the DBMS exam",
+      estimate: 45,
+    },
+    {
+      ...freshTask(stamp, "Personal"),
+      id: "t-2",
+      title: "Pick up groceries",
+      priority: "Low",
+      estimate: 20,
+    },
+    {
+      ...freshTask(stamp, "Personal"),
+      id: "t-3",
+      title: "Morning walk",
+      priority: "Low",
+      estimate: 20,
+      status: "Done",
+      doneOn: stamp,
+    },
+    {
+      ...freshTask(key(add(date(stamp), 1)), "Studio"),
+      id: "t-4",
+      title: "Send project update",
+      estimate: 15,
+    },
+  ],
+});
 test("Older projects are derived from task names without a profile rewrite", () => {
   const d = seed(),
     old = JSON.stringify(d);

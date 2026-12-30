@@ -29,7 +29,6 @@ import {
   statuses,
   priorities,
   blankTitle,
-  samples,
   metrics,
   advance,
   position,
@@ -770,40 +769,17 @@ export function Vault({
       )}
       {!items.length ? (
         <div className="emptyCinema">
-          <div className="splashCovers">
-            {samples()
-              .slice(0, 3)
-              .map((t) => (
-                <Poster t={t} key={t.id} />
-              ))}
-          </div>
           <div>
             <div className="eyebrow">Personal library</div>
-            <h2>What’s on your screen?</h2>
+            <h2>Nothing here yet</h2>
             <p>
-              Collect movies, series and anime. Track each season, plan a movie
-              night or save a review.
+              Add movies, series or anime to track episodes, ratings and your
+              watchlist.
             </p>
             <div className="line wrap">
               <button className="primary" onClick={addTitle}>
                 <Plus />
                 Add your first title
-              </button>
-              <button
-                className="outline"
-                onClick={() =>
-                  update({
-                    titles: [
-                      ...titles,
-                      ...samples().filter(
-                        (t) => !titles.some((v) => v.id === t.id),
-                      ),
-                    ],
-                  })
-                }
-              >
-                <Library />
-                Load sample library
               </button>
             </div>
           </div>
@@ -908,19 +884,6 @@ export function Vault({
               />
             ))}
           </div>
-          {home && titles.some((t) => t.sample) && (
-            <div className="line demoLine">
-              Sample library enabled
-              <button
-                onClick={() => {
-                  if (confirm("Remove untouched sample titles?"))
-                    update({ titles: titles.filter((t) => !t.sample) });
-                }}
-              >
-                Clear sample titles
-              </button>
-            </div>
-          )}
         </>
       )}
       {tracking && (

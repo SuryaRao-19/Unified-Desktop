@@ -16,7 +16,7 @@ function download() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-export function Journal() {
+export function Journal({ onBack }) {
   const [session, set] = useState(null),
     [error, fail] = useState(""),
     [busy, wait] = useState(false),
@@ -53,6 +53,8 @@ export function Journal() {
   const existing = !!localStorage.getItem(store);
   const setup = !existing && !restore;
   const [copy, protect] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const savedHint = localStorage.getItem(store + "-hint") || "";
   const epoch = useRef(0);
   function lock() {
     protect(false);
@@ -91,7 +93,6 @@ export function Journal() {
       mousemove: activity,
       visibilitychange: visibility,
       storage: sync,
-      blur: lock,
     };
     for (const [name, fn] of Object.entries(events))
       window.addEventListener(name, fn);
@@ -130,6 +131,11 @@ export function Journal() {
         return;
       if (setup || restore)
         localStorage.setItem(store, JSON.stringify(next.record));
+      if (setup) {
+        const hint = String(form.get("hint") || "").trim();
+        if (hint) localStorage.setItem(store + "-hint", hint);
+        else localStorage.removeItem(store + "-hint");
+      }
       if (restore || setup) localStorage.removeItem("journal-consent");
       load(null);
       set(next);
@@ -155,54 +161,79 @@ export function Journal() {
     }
   }
   return session ? (
-    <Diary session={session} store={store} lock={lock} />
+    <Diary session={session} store={store} lock={lock} onBack={onBack} />
   ) : (
-    <section className="content journal">
-      <article>
-        <div className="lockScene">
-          <Landscape />
-        </div>
-        <div className="lockBadge">
+    <section className="content journal simpleLock">
+      <article className="simpleLockCard">
+        {onBack && (
+          <button type="button" className="lockBackBtn" onClick={onBack}>
+            ← Back
+          </button>
+        )}
+        <div className="simpleLockIcon">
           <BookLock />
         </div>
-        <h1>Private journal</h1>
-        <p>
+        <h1>Journal</h1>
+        <p className="simpleLockSub">
           {setup
-            ? "Create a password for your encrypted diary. After setup, generate a recovery key to protect against forgetting your password. Save an encrypted backup and keep your password safe."
+            ? "Set a password to lock your journal."
             : restore
-              ? "Unlock this backup before replacing the local journal."
-              : "Enter your password to read and write. Your diary locks when this window loses focus or after five minutes of inactivity."}
+              ? "Enter backup password to restore."
+              : "Enter your password to unlock."}
         </p>
         {gate && existing ? (
           <>
             <button className="primary" disabled={prompting} onClick={consent}>
-              {prompting ? "Waiting for Windows…" : "Verify with Windows Hello"}
+              {prompting ? "Waiting for Windows…" : "Unlock with Windows Hello"}
             </button>
             {error && <strong role="alert">{error}</strong>}
           </>
         ) : (
           <form inert={recover} key={epoch.current} onSubmit={unlock}>
-            <label>
-              Password
-              <input
-                name="password"
-                type="password"
-                autoComplete={setup ? "new-password" : "current-password"}
-                required
-                minLength="12"
-                placeholder="At least 12 characters"
-              />
-            </label>
+            <input
+              name="password"
+              type="password"
+              aria-label="Password"
+              autoComplete={setup ? "new-password" : "current-password"}
+              required
+              minLength="1"
+              placeholder={setup ? "Create password" : "Password"}
+            />
             {setup && (
-              <label>
-                Confirm password
+              <>
                 <input
                   name="confirm"
                   type="password"
+                  aria-label="Confirm password"
                   required
+                  minLength="1"
                   autoComplete="new-password"
+                  placeholder="Confirm password"
                 />
-              </label>
+                <input
+                  name="hint"
+                  type="text"
+                  aria-label="Password hint (optional)"
+                  autoComplete="off"
+                  maxLength={120}
+                  placeholder="Password hint (optional)"
+                />
+              </>
+            )}
+            {!setup && !restore && savedHint && (
+              <div className="hintRow">
+                {showHint ? (
+                  <small className="hintText">Hint: {savedHint}</small>
+                ) : (
+                  <button
+                    type="button"
+                    className="hintToggle"
+                    onClick={() => setShowHint(true)}
+                  >
+                    Show password hint
+                  </button>
+                )}
+              </div>
             )}
             {error && <strong role="alert">{error}</strong>}
             <button className="primary" disabled={busy}>
@@ -211,38 +242,32 @@ export function Journal() {
                 : setup
                   ? "Create journal"
                   : restore
-                    ? "Verify and restore"
-                    : "Unlock journal"}
+                    ? "Restore"
+                    : "Unlock"}
             </button>
           </form>
         )}
-        <div className="line wrap">
+        <div className="simpleLockLinks">
           {existing && (
             <button onClick={download}>
               <Download />
-              Encrypted backup
+              Backup
             </button>
           )}
           {restore ? (
-            <button onClick={() => load(null)}>Cancel restore</button>
+            <button onClick={() => load(null)}>Cancel</button>
           ) : (
-            <label className="outline">
+            <label>
               <Upload />
-              Restore diary
+              Restore
               <input type="file" accept=".json" hidden onChange={file} />
             </label>
           )}
+          {record?.recovery && (
+            <button onClick={() => recovery(true)}>Recovery key</button>
+          )}
         </div>
-        <small>AES-256-GCM · Encrypted on this device</small>
-        {existing && !restore && !gate && record && (
-          <button className="outline" onClick={() => protect(true)}>
-            Protect a journal copy
-          </button>
-        )}
         {copy && <Transfer journal={record} close={() => protect(false)} />}
-        {record?.recovery && (
-          <button onClick={() => recovery(true)}>Use recovery key</button>
-        )}
         {recover && (
           <Recovery
             store={store}
@@ -251,11 +276,6 @@ export function Journal() {
             close={() => recovery(false)}
           />
         )}
-        <small>Ctrl + Shift + L locks your journal instantly.</small>
-        <small>
-          Early build · Use sample entries until the security review is
-          complete.
-        </small>
       </article>
     </section>
   );

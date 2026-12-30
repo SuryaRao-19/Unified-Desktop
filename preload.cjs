@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld("unified", {
   read: () => ipcRenderer.sendSync("read-state"),
   write: (json) => ipcRenderer.sendSync("save-state", json),
   widget: () => ipcRenderer.send("widget"),
+  fullscreen: (on) => ipcRenderer.send("fullscreen", Boolean(on)),
   show: () => ipcRenderer.send("show"),
   notify: (msg) => ipcRenderer.send("notify", msg),
   listen: (callback) => ipcRenderer.on("refresh", () => callback()),

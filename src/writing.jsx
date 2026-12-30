@@ -184,7 +184,7 @@ function History({
         </div>
       )}
       <div className="eyebrow">
-        {q || favorite ? "Matches" : "Recent entries"} · {list.length}
+        {q || favorite ? "Matches" : "Dates written"} · {list.length}
       </div>
       <div className="entryList">
         {list.map((d) => {
@@ -254,6 +254,9 @@ function PasswordForm({ session, close, store, lock }) {
       if (!active.current) return;
       if (localStorage.getItem(store) !== JSON.stringify(prior)) throw Error();
       localStorage.setItem(store, JSON.stringify(record));
+      const hint = String(data.get("hint") || "").trim();
+      if (hint) localStorage.setItem(store + "-hint", hint);
+      else localStorage.removeItem(store + "-hint");
       localStorage.removeItem("journal-consent");
       lock();
     } catch {
@@ -286,7 +289,7 @@ function PasswordForm({ session, close, store, lock }) {
           <input
             type="password"
             name="new"
-            minLength={12}
+            minLength={1}
             required
             autoComplete="new-password"
           />
@@ -296,9 +299,20 @@ function PasswordForm({ session, close, store, lock }) {
           <input
             type="password"
             name="confirm"
-            minLength={12}
+            minLength={1}
             required
             autoComplete="new-password"
+          />
+        </label>
+        <label>
+          Password hint (optional)
+          <input
+            type="text"
+            name="hint"
+            maxLength={120}
+            defaultValue={localStorage.getItem(store + "-hint") || ""}
+            autoComplete="off"
+            placeholder="Optional reminder"
           />
         </label>
         {error && <strong role="alert">{error}</strong>}
@@ -309,7 +323,7 @@ function PasswordForm({ session, close, store, lock }) {
     </Modal>
   );
 }
-export function Diary({ session, lock, store }) {
+export function Diary({ session, lock, store, onBack }) {
   const [active, setDay] = useState(() => {
       const stamp = key(new Date());
       return session.entries[stamp]
@@ -452,6 +466,12 @@ export function Diary({ session, lock, store }) {
   return (
     <section className={"notebook " + (focus ? "immersed" : "")}>
       <header className="noteHead">
+        {onBack && (
+          <button type="button" className="outline journalBackBtn" onClick={onBack}>
+            <ChevronLeft />
+            Back
+          </button>
+        )}
         <h1>Private journal</h1>
         <div className="spacer" />
         {!focus && (
@@ -508,12 +528,7 @@ export function Diary({ session, lock, store }) {
       </header>
       <div className="noteLayout">
         <div className="writing">
-          {!focus && (
-            <div className="panorama">
-              <Landscape />
-            </div>
-          )}
-          <div className="paper">
+          <div className="paper notepadFull">
             {!focus && (
               <div className="journalBar line wrap">
                 <NotebookPen />
@@ -657,19 +672,6 @@ export function Diary({ session, lock, store }) {
                 />
               </label>
             </div>
-            {!item.text && !reading && (
-              <div className="prompt">
-                <Lightbulb />
-                <button onClick={() => append("> " + prompts[prompt] + "\n\n")}>
-                  {prompts[prompt]}
-                </button>
-                <Icon
-                  icon={RefreshCw}
-                  label="Next prompt"
-                  onClick={() => cycle((prompt + 1) % prompts.length)}
-                />
-              </div>
-            )}
             <div className="line wrap typeBar">
               {!reading && !rich && (
                 <>

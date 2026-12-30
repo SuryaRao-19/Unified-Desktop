@@ -1,10 +1,7 @@
-import { Transfer } from "./transfer";
-import React, { useEffect, useState, useRef } from "react";
+import React, { Suspense, lazy, useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   LayoutDashboard,
-  FolderKanban,
-  ChartSpline,
   ListChecks,
   Search,
   CalendarDays,
@@ -16,16 +13,13 @@ import {
   PanelLeft,
   Clock3,
   Check,
-  CalendarRange,
   ExternalLink,
   X,
-  ChevronRight,
-  Bookmark,
-  ChartColumn,
-  CheckCircle2,
   Undo2,
   Download,
   Upload,
+  NotebookPen,
+  Palette,
 } from "lucide-react";
 import {
   add,
@@ -43,33 +37,33 @@ import {
 } from "./model";
 import { Calendar, Mini, Editor } from "./calendar";
 import { recordViewing } from "./library";
-import { Vault, TitleEditor } from "./vault";
-import { Finance } from "./finance";
-import { Journal } from "./journal";
+import { TitleEditor } from "./vault";
+import { VaultSheet } from "./vaultSheet.jsx";
 import { Icon, Select } from "./ui";
-import "./style.css";
-import "./refine.css";
+import { Transfer } from "./transfer";
 import { Dashboard, Customize, Commands } from "./dashboard";
-import { Tasks, TaskEditor, FocusDialog, TimerBar } from "./tasks";
+import { Tasks, TaskEditor } from "./tasks";
 import { QuickEntry } from "./activity";
 import { PlannerDialog } from "./eventEditor";
-import {
-  freshTask,
-  blockFor,
-  finishTimer,
-  taskPatch,
-  secondsLeft,
-  timerLabel,
-} from "./work";
-import "./workspace.css";
-import { WeekPlanner } from "./week.jsx";
-import { CalendarClock } from "lucide-react";
-import { Habits } from "./habits.jsx";
-import { Sprout } from "lucide-react";
-import "./polish.css";
-import { Appearance } from "./appearance.jsx";
+import { blockFor, taskPatch } from "./work";
+import { Appearance, QuickThemePicker } from "./appearance.jsx";
 import { colors, darkPalette } from "./appearance.js";
+import { CaptureNote, NotesDesk } from "./desk.jsx";
+import "./style.css";
+import "./refine.css";
+import "./workspace.css";
+import "./polish.css";
 import "./studio.css";
+import "./atlas.css";
+import "./motion.css";
+
+// Lazy-load heavier secondary sections so initial startup stays instant
+const Finance = lazy(() =>
+  import("./finance").then((m) => ({ default: m.Finance })),
+);
+const Journal = lazy(() =>
+  import("./journal").then((m) => ({ default: m.Journal })),
+);
 
 const desktop = window.unified;
 const widget = location.hash === "#widget";
@@ -86,31 +80,15 @@ const accents = {
   Amber: "#aa590b",
   Pink: "#bf4086",
 };
-import { Projects } from "./projects.jsx";
-import { Review } from "./review.jsx";
-import "./atlas.css";
-import { NotesDesk, CaptureNote } from "./desk.jsx";
-import { FocusStudio } from "./focusStudio.jsx";
-import { NotebookPen, Headphones } from "lucide-react";
 
-const libraryPages = ["WatchVault", "Watched", "Watchlist", "Statistics"];
 const sections = {
   Dashboard: LayoutDashboard,
   Tasks: ListChecks,
-  Projects: FolderKanban,
-  "Week planner": CalendarClock,
-  Habits: Sprout,
-  "Weekly review": ChartSpline,
-  "Focus studio": Headphones,
   Calendar: CalendarDays,
-  Timetable: CalendarRange,
-  Expenses: Wallet,
   "Notes desk": NotebookPen,
+  Expenses: Wallet,
   Journal: BookLock,
   WatchVault: Clapperboard,
-  Watched: CheckCircle2,
-  Watchlist: Bookmark,
-  Statistics: ChartColumn,
 };
 function Widget({ data, now }) {
   const next = days(add(now, -1), 9)
@@ -143,18 +121,6 @@ function Widget({ data, now }) {
       <h1>{now.toLocaleTimeString()}</h1>
       {now.toDateString()}
       <p>Class alerts · {data.prefs.classes ? "On" : "Off"}</p>
-      {data.focus && (
-        <div className="widgetTimer">
-          <b>{timerLabel(secondsLeft(data.focus, +now))}</b>
-          {data.focus.cycle?.break
-            ? data.focus.ends
-              ? "Break"
-              : "Break paused"
-            : data.focus.ends
-              ? "Focusing"
-              : "Paused"}
-        </div>
-      )}
       <small>Coming up</small>
       {next.map((e) => (
         <article key={e.on + e.id} className={"tone t" + types.indexOf(e.type)}>
@@ -243,18 +209,6 @@ function Settings({ data, update, pref, customize }) {
       </header>
       <Appearance prefs={data.prefs} pref={pref} />
       <article>
-        <h3>Theme</h3>
-        <div className="line">
-          {["Light", "Dark", "System"].map((t) => (
-            <button
-              key={t}
-              className={data.prefs.theme === t ? "active" : "outline"}
-              onClick={() => pref({ theme: t, palette: undefined })}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
         <h3>Accent color</h3>
         <div className="line wrap">
           {Object.entries(accents).map(([a, color]) => (
@@ -314,9 +268,8 @@ function Settings({ data, update, pref, customize }) {
           entries stay private.
         </p>
         <p>
-          Ctrl + Shift + N captures a workspace note. Ctrl + Shift + E opens
-          quick add. Ctrl + Shift + F toggles focus view. Escape restores
-          navigation.
+          Ctrl + Shift + N captures a note. Ctrl + Shift + E opens quick add.
+          Ctrl + K searches everything.
         </p>
         {desktop && (
           <label className="checkLine">
@@ -395,10 +348,9 @@ function Settings({ data, update, pref, customize }) {
         )}
         <h3>Local data</h3>
         <p>
-          {desktop ? "SQLite on this computer" : "This browser profile"} ·
-          Backup includes workspace notes, your schedule, projects, tasks,
-          weekly goals, focus history, expenses, habits, templates, library,
-          posters and settings in plain JSON. The private journal is separate.
+          {desktop ? "Stored locally in SQLite" : "Stored in this browser"}.
+          Plain JSON backup includes your workspace; encrypted Journal backups
+          stay separate.
         </p>
         <div className="line">
           <button className="outline" onClick={backup}>
@@ -444,7 +396,6 @@ function App() {
         : data.home?.startup || "Calendar",
     ),
     [task, openTask] = useState(null),
-    [timer, focus] = useState(null),
     [modal, show] = useState(""),
     [title, openTitle] = useState(null),
     [view, mode] = useState("Week"),
@@ -455,8 +406,9 @@ function App() {
     [undo, remember] = useState(null),
     [notice, notify] = useState("");
   const [zen, setZen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const [target, setTarget] = useState(null);
-  const calendar = ["Calendar", "Timetable"].includes(page);
+  const calendar = page === "Calendar";
   const [expensePanel, setExpensePanel] = useState(null);
   const go = (p, bills = false) => {
     setTarget(null);
@@ -524,14 +476,21 @@ function App() {
     }
   };
   useEffect(() => {
-    const timer = setInterval(() => {
+    let timer;
+    const scheduleTick = () => {
       const next = new Date();
       tick((old) =>
         widget || Math.floor(+next / 60000) !== Math.floor(+old / 60000)
           ? next
           : old,
       );
-    }, 1000);
+      const delay = widget ? 1000 : 60000 - (Date.now() % 60000) + 50;
+      timer = setTimeout(scheduleTick, delay);
+    };
+    timer = setTimeout(
+      scheduleTick,
+      widget ? 1000 : 60000 - (Date.now() % 60000) + 50,
+    );
     const sync = (e) => {
       if (!e || e.key === storage) {
         setData(read());
@@ -541,7 +500,7 @@ function App() {
     if (desktop) desktop.listen(sync);
     window.addEventListener("storage", sync);
     return () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       window.removeEventListener("storage", sync);
     };
   }, []);
@@ -650,7 +609,6 @@ function App() {
     go,
     edit,
     openTask,
-    focus,
     openTitle,
     customize,
     commands: () => show("search"),
@@ -662,25 +620,6 @@ function App() {
       go("Calendar");
     },
   };
-  useEffect(() => {
-    if (widget || !data.focus?.ends) return;
-    const timeout = setTimeout(
-      () => {
-        const patch = finishTimer(data, Date.now());
-        if (patch && update(patch)) {
-          const msg = data.focus.cycle?.break
-            ? "Break complete · Start the next round when ready"
-            : data.focus.minutes +
-              " minutes of focus completed" +
-              (patch.focus ? " · Break ready" : "");
-          notify(msg);
-          desktop?.notify(msg);
-        }
-      },
-      Math.max(0, Math.min(2147483647, data.focus.ends - Date.now())),
-    );
-    return () => clearTimeout(timeout);
-  }, [data, minute]);
   useEffect(() => {
     if (widget) return;
     const capture = () => {
@@ -715,17 +654,25 @@ function App() {
       window.removeEventListener("capture-command", capture);
     };
   }, []);
-  const demo = data.events.some((e) => e.sample);
   const dark = data.prefs.palette
     ? darkPalette(data.prefs.palette)
     : data.prefs.theme === "Dark" ||
       (data.prefs.theme === "System" && systemDark);
+  useEffect(() => {
+    if (widget) return;
+    const isJournal = page === "Journal";
+    desktop?.fullscreen?.(isJournal);
+    return () => {
+      if (isJournal) desktop?.fullscreen?.(false);
+    };
+  }, [page]);
   return (
     <div
       className={
         "app " +
         (dark ? "dark " : "") +
         (collapsed ? "collapsed " : "") +
+        (page === "Journal" ? "journalFull " : "") +
         (zen ? "zen" : "")
       }
       data-font={data.prefs.font}
@@ -764,42 +711,29 @@ function App() {
               />
             </header>
             <nav>
-              {Object.entries(sections).map(([name, I]) =>
-                libraryPages.slice(1).includes(name) &&
-                !libraryPages.includes(page) ? null : (
-                  <React.Fragment key={name}>
-                    {name === "Dashboard" && (
-                      <div className="navLabel">Workspace</div>
+              {Object.entries(sections).map(([name, I]) => (
+                <React.Fragment key={name}>
+                  {name === "Dashboard" && (
+                    <div className="navLabel">Workspace</div>
+                  )}
+                  {name === "Expenses" && (
+                    <div className="navLabel">Personal</div>
+                  )}
+                  <button
+                    aria-current={name === page ? "page" : undefined}
+                    className={name === page ? "active" : ""}
+                    onClick={() => go(name)}
+                  >
+                    <I />
+                    {name}
+                    {name === "Tasks" && !!data.tasks?.length && (
+                      <small aria-hidden="true" className="taskCount">
+                        {data.tasks.filter((t) => t.status !== "Done").length}
+                      </small>
                     )}
-                    {name === "Expenses" && (
-                      <div className="navLabel">Personal</div>
-                    )}
-                    <button
-                      aria-current={name === page ? "page" : undefined}
-                      className={
-                        (name === page ? "active " : "") +
-                        (libraryPages.slice(1).includes(name) ? "indent" : "")
-                      }
-                      onClick={() => go(name)}
-                    >
-                      <I />
-                      {name}
-                      {name === "Tasks" && !!data.tasks?.length && (
-                        <small aria-hidden="true" className="taskCount">
-                          {data.tasks.filter((t) => t.status !== "Done").length}
-                        </small>
-                      )}
-                      {name === "WatchVault" && (
-                        <ChevronRight
-                          className={
-                            libraryPages.includes(page) ? "expandedVault" : ""
-                          }
-                        />
-                      )}
-                    </button>
-                  </React.Fragment>
-                ),
-              )}
+                  </button>
+                </React.Fragment>
+              ))}
             </nav>
             {calendar && (
               <>
@@ -829,21 +763,29 @@ function App() {
               </>
             )}
             <div className="bottom">
-              {data.focus && <TimerBar {...work} />}
+              {themeOpen && (
+                <QuickThemePicker
+                  prefs={data.prefs}
+                  pref={pref}
+                  close={() => setThemeOpen(false)}
+                />
+              )}
               {!calendar && (
                 <button onClick={work.commands}>
                   <Search />
-                  Quick search <kbd>Ctrl K</kbd>
+                  Search <kbd>Ctrl K</kbd>
                 </button>
               )}
-              {demo && calendar && (
-                <button
-                  className="clear"
-                  onClick={() => save(data.events.filter((e) => !e.sample))}
-                >
-                  Clear sample events
-                </button>
-              )}
+              <button
+                className={themeOpen ? "active" : ""}
+                onClick={() => setThemeOpen((v) => !v)}
+              >
+                <Palette />
+                Theme
+                <small className="themeBadge">
+                  {data.prefs.palette || data.prefs.theme}
+                </small>
+              </button>
               <button
                 onClick={() =>
                   desktop
@@ -860,33 +802,15 @@ function App() {
               </button>
               <button
                 className={page === "Settings" ? "active" : ""}
-                onClick={() => go("Settings")}
+                onClick={() => {
+                  setThemeOpen(false);
+                  go("Settings");
+                }}
               >
                 <Settings2 />
                 Settings
               </button>
               <SidebarClock />
-              {!calendar && (
-                <button
-                  className="identity"
-                  aria-label="Personalize workspace"
-                  onClick={customize}
-                >
-                  <span>
-                    {(data.home?.name || "U")
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((s) => s[0])
-                      .join("")
-                      .toUpperCase()}
-                  </span>
-                  <div>
-                    <b>{data.home?.name || "My workspace"}</b>
-                    <small>Local profile</small>
-                  </div>
-                  <ChevronRight />
-                </button>
-              )}
             </div>
           </aside>
           <main>
@@ -904,71 +828,55 @@ function App() {
                 />
               </div>
             )}
-            {page === "Dashboard" ? (
-              <Dashboard {...work} />
-            ) : page === "Projects" ? (
-              <Projects
-                key={target?.token || "projects"}
-                target={target}
-                {...work}
-              />
-            ) : page === "Notes desk" ? (
-              <NotesDesk
-                {...work}
-                key={target?.token || "desk"}
-                target={target}
-              />
-            ) : page === "Focus studio" ? (
-              <FocusStudio {...work} />
-            ) : page === "Weekly review" ? (
-              <Review {...work} />
-            ) : page === "Habits" ? (
-              <Habits key={target?.token} target={target} {...work} />
-            ) : page === "Week planner" ? (
-              <WeekPlanner {...work} />
-            ) : page === "Tasks" ? (
-              <Tasks {...work} />
-            ) : calendar ? (
-              <Calendar
-                work={work}
-                {...{ day, setDay, view, mode, hidden, now, edit, save }}
-                events={data.events}
-                reveal={reveal}
-                timetable={page === "Timetable"}
-                classes={data.prefs.classes}
-                setClasses={(classes) => pref({ classes })}
-              />
-            ) : page === "Settings" ? (
-              <Settings {...{ data, update, pref, customize }} />
-            ) : page === "Expenses" ? (
-              <Finance
-                wealth={data.wealth}
-                key={target?.token}
-                target={target?.date ? target : null}
-                startBills={expensePanel === "bills"}
-                startLimits={expensePanel === "limits"}
-                allocations={data.allocations || {}}
-                bills={data.bills || []}
-                rows={data.rows}
-                budgets={data.budgets || {}}
-                update={update}
-              />
-            ) : page === "Journal" ? (
-              <Journal />
-            ) : (
-              <Vault
-                key={page}
-                {...{
-                  data,
-                  page,
-                  update,
-                  go,
-                  editEvent: edit,
-                  openTitle,
-                  logMedia,
-                }}
-              />
-            )}
+            <div key={page} className="pageStage">
+              <Suspense fallback={<div className="routeLoading" aria-label="Loading view" />}>
+                {page === "Dashboard" ? (
+                  <Dashboard {...work} />
+                ) : page === "Notes desk" ? (
+                  <NotesDesk
+                    {...work}
+                    key={target?.token || "desk"}
+                    target={target}
+                  />
+                ) : page === "Tasks" ? (
+                  <Tasks {...work} />
+                ) : calendar ? (
+                  <Calendar
+                    work={work}
+                    {...{ day, setDay, view, mode, hidden, now, edit, save }}
+                    events={data.events}
+                    reveal={reveal}
+                    timetable={false}
+                    classes={data.prefs.classes}
+                    setClasses={(classes) => pref({ classes })}
+                  />
+                ) : page === "Settings" ? (
+                  <Settings {...{ data, update, pref, customize }} />
+                ) : page === "Expenses" ? (
+                  <Finance
+                    wealth={data.wealth}
+                    key={target?.token}
+                    target={target?.date ? target : null}
+                    startBills={expensePanel === "bills"}
+                    startLimits={expensePanel === "limits"}
+                    allocations={data.allocations || {}}
+                    bills={data.bills || []}
+                    rows={data.rows}
+                    budgets={data.budgets || {}}
+                    update={update}
+                  />
+                ) : page === "Journal" ? (
+                  <Journal onBack={() => go("Dashboard")} />
+                ) : (
+                  <VaultSheet
+                    data={data}
+                    update={update}
+                    openTitle={openTitle}
+                    logMedia={logMedia}
+                  />
+                )}
+              </Suspense>
+            </div>
           </main>
           {task && (
             <TaskEditor {...work} task={task} close={() => openTask(null)} />
@@ -999,9 +907,6 @@ function App() {
             />
           )}
           {modal === "note" && <CaptureNote {...work} close={() => show("")} />}
-          {timer !== null && (
-            <FocusDialog {...work} initial={timer} close={() => focus(null)} />
-          )}
           {modal === "customize" && (
             <Customize {...work} close={() => show("")} />
           )}

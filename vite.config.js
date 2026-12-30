@@ -9,4 +9,21 @@ for (const path of [
 ]) {
   copyFileSync("node_modules/" + path, dest + "/" + path.split("/").at(-1));
 }
-export default { base: "./" };
+export default {
+  base: "./",
+  build: {
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
+            return "react-vendor";
+          }
+          if (id.includes("node_modules/lucide-react")) {
+            return "icons";
+          }
+        },
+      },
+    },
+  },
+};

@@ -165,7 +165,7 @@ export function Recovery({ store, session, close, lock, backup }) {
                 <input
                   name="next"
                   type="password"
-                  minLength={12}
+                  minLength={1}
                   autoComplete="new-password"
                   required
                 />
@@ -175,7 +175,7 @@ export function Recovery({ store, session, close, lock, backup }) {
                 <input
                   name="confirm"
                   type="password"
-                  minLength={12}
+                  minLength={1}
                   autoComplete="new-password"
                   required
                 />
@@ -205,9 +205,9 @@ export function PrivateExport({ entries, store, close, day }) {
     const f = new FormData(e.target);
     const pw = f.get("password");
     if (pw !== f.get("confirm")) return fail("Passwords do not match.");
-    if (!/^[ -~]{12,96}$/.test(pw))
+    if (!/^[ -~]{1,96}$/.test(pw))
       return fail(
-        "Use 12–96 printable English characters for PDF compatibility.",
+        "Use 1–96 printable English characters for PDF compatibility.",
       );
     const list = Object.keys(entries)
       .filter(
@@ -342,7 +342,7 @@ export function PrivateExport({ entries, store, close, day }) {
           <input
             name="password"
             type="password"
-            minLength={12}
+            minLength={1}
             maxLength={96}
             autoComplete="new-password"
             required
@@ -353,7 +353,7 @@ export function PrivateExport({ entries, store, close, day }) {
           <input
             name="confirm"
             type="password"
-            minLength={12}
+            minLength={1}
             maxLength={96}
             autoComplete="new-password"
             required

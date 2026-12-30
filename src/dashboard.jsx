@@ -150,31 +150,15 @@ export function Customize({ data, update, close }) {
           />
           Compact layout
         </label>
-        <label className="checkLine">
-          <input
-            type="checkbox"
-            checked={!home.hideHabits}
-            onChange={(e) => set({ ...home, hideHabits: !e.target.checked })}
-          />
-          Show today’s habits
-        </label>
-        <label className="checkLine">
-          <input
-            type="checkbox"
-            checked={!home.hidePins}
-            onChange={(e) => set({ ...home, hidePins: !e.target.checked })}
-          />
-          Show pinned projects
-        </label>
         <h3>Cards and order</h3>
         <small>
           Drag cards by their handles on the dashboard, or move and resize them
           here.
         </small>
         <div className="orderList">
-          {(home.order || panels).map((p, i) => {
+          {(home.order || panels).filter((p) => p !== "Focus").map((p, i, list) => {
             function move(n) {
-              const order = [...(home.order || panels)];
+              const order = [...(home.order || panels).filter((x) => x !== "Focus")];
               order.splice(i, 1);
               order.splice(i + n, 0, p);
               set({ ...home, order });
@@ -224,7 +208,7 @@ export function Customize({ data, update, close }) {
                 <Icon
                   icon={ArrowDown}
                   label={"Move " + p + " down"}
-                  disabled={i === 5}
+                  disabled={i === list.length - 1}
                   onClick={() => move(1)}
                 />
               </div>
@@ -271,21 +255,8 @@ export function Commands({
     capture("transaction"),
   );
   addResult("Actions", "Customize dashboard", "Appearance", customize);
-  addResult("Actions", "Toggle focus view", "Ctrl Shift F", toggleZen);
-  addResult("Actions", "Start focus session", "Timer", () => focus(""));
-  addResult("Actions", "New workspace note", "Ctrl Shift N", () =>
-    capture("note"),
-  );
+  addResult("Actions", "New note", "Ctrl Shift N", () => capture("note"));
   for (const p of pages) addResult("Pages", p, "Go to", () => go(p));
-  if (query)
-    for (const p of projectInfo(data))
-      addResult(
-        "Pages",
-        p.name,
-        "Project",
-        () => findRecord("Projects", { name: p.name }),
-        p.goal,
-      );
   if (query || scope === "Notes")
     for (const n of data.notes || [])
       if (!n.trashed)
@@ -312,8 +283,6 @@ export function Commands({
       () => edit({ ...e, on: e.date }),
       [e.type, e.location, e.notes].join(" "),
     );
-  for (const h of data.habits || [])
-    addResult("Habits", h.name, "Habit", () => findRecord("Habits", h));
   for (const t of data.titles)
     addResult(
       "WatchVault",
@@ -415,7 +384,6 @@ export function Commands({
             "Pages",
             "Tasks",
             "Calendar",
-            "Habits",
             "Expenses",
             "WatchVault",
             "Notes",
@@ -591,8 +559,6 @@ export function Dashboard(props) {
         ["Watching", "Rewatching"].includes(t.status) &&
         t.seen < t.episodes,
     ) || data.titles.find((t) => t.collection === "Watchlist");
-  const samples =
-    data.tasks?.some((t) => t.sample) || data.events.some((e) => e.sample);
   return (
     <div
       className={"content homePage" + (data.home?.compact ? " condensed" : "")}
@@ -600,16 +566,8 @@ export function Dashboard(props) {
       <header className="wrap">
         <div className="line">
           <h1>Dashboard</h1>
-          {samples && <small className="sampleBadge">Sample data</small>}
         </div>
         <div className="line">
-          <button
-            className="outline reviewShortcut"
-            onClick={() => go("Weekly review")}
-          >
-            <ArrowUpRight />
-            Review week
-          </button>
           <button className="outline searchButton" onClick={commands}>
             <Search />
             Search <kbd>Ctrl K</kbd>
@@ -651,13 +609,6 @@ export function Dashboard(props) {
             <button className="outline" onClick={() => edit(eventDraft(today))}>
               <CalendarDays />
               New event
-            </button>
-            <button
-              className="outline planAction"
-              onClick={() => go("Week planner")}
-            >
-              <CalendarClock />
-              Plan week
             </button>
             <button
               className="outline"
@@ -858,42 +809,6 @@ export function Dashboard(props) {
           </Panel>
         )}
 
-        {show("Focus") && (
-          <Panel
-            name="Focus"
-            go={() => go("Focus studio")}
-            icon={Timer}
-            action={
-              <small>{durationText(data.focusLog?.[today] || 0)} today</small>
-            }
-          >
-            {data.focus ? (
-              <TimerBar {...props} />
-            ) : (
-              <div className="line wrap">
-                <strong>25:00</strong>
-                <div className="spacer" />
-                <button className="active" onClick={() => focus("")}>
-                  <Play />
-                  Focus
-                </button>
-              </div>
-            )}
-            {data.studio && (
-              <div className="focusGoal">
-                <progress
-                  aria-label="Daily focus progress"
-                  value={Math.min(
-                    data.focusLog?.[today] || 0,
-                    data.studio.goal,
-                  )}
-                  max={data.studio.goal}
-                />
-                <small>{durationText(data.studio.goal)} daily target</small>
-              </div>
-            )}
-          </Panel>
-        )}
         {show("Expenses") && (
           <Panel
             name="Expenses"
@@ -988,35 +903,6 @@ export function Dashboard(props) {
           </Panel>
         )}
       </Ordered>
-      {samples && (
-        <div className="line demoLine">
-          Sample data included
-          <button
-            onClick={() => {
-              if (
-                confirm(
-                  "Remove untouched sample events, tasks and their timers?",
-                )
-              )
-                update({
-                  tasks: data.tasks?.filter((t) => !t.sample),
-                  events: data.events.filter(
-                    (e) =>
-                      !e.sample &&
-                      !data.tasks?.some((t) => t.sample && t.id === e.taskId),
-                  ),
-                  focus: data.tasks?.some(
-                    (t) => t.sample && t.id === data.focus?.taskId,
-                  )
-                    ? null
-                    : data.focus,
-                });
-            }}
-          >
-            Clear examples
-          </button>
-        </div>
-      )}
     </div>
   );
 }

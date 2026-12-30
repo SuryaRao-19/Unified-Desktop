@@ -688,16 +688,6 @@ export function Tasks(props) {
           <h1>Tasks</h1>
         </div>
         <div className="line wrap">
-          <button className="outline" onClick={() => props.go("Week planner")}>
-            <CalendarClock />
-            Plan week
-          </button>
-          {!data.focus && (
-            <button className="outline" onClick={() => focus("")}>
-              <Timer />
-              Focus
-            </button>
-          )}
           <button className="primary" onClick={() => openTask(draft())}>
             <Plus />
             New task
@@ -920,31 +910,13 @@ export function Tasks(props) {
       {!list.length && (
         <div className="line wrap">
           <p>
-            {tasks.length ? "No matching tasks" : "Add a task to get started."}
+            {tasks.length ? "No matching tasks" : "No tasks yet. Add one to get started."}
           </p>
           {!!tasks.length && (
             <button className="outline" onClick={reset}>
               Clear filters
             </button>
           )}
-        </div>
-      )}
-      {tasks.some((t) => t.sample) && (
-        <div className="line wrap demoLine">
-          Includes sample tasks
-          <button
-            onClick={() => {
-              if (confirm("Remove untouched sample tasks and their timers?"))
-                update(
-                  removeTasks(
-                    data,
-                    tasks.filter((t) => t.sample).map((t) => t.id),
-                  ),
-                );
-            }}
-          >
-            Clear sample tasks
-          </button>
         </div>
       )}
     </div>

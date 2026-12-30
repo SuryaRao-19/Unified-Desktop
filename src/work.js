@@ -20,46 +20,10 @@ export const freshTask = (due = "", project = "") => ({
   repeat: "Once",
   doneOn: "",
 });
-export function newWorkspace(today) {
-  const stamp = key(today);
+export function newWorkspace() {
   return {
     home: { name: "", startup: "Dashboard", hidden: [], scene: "Terraces" },
-    tasks: [
-      {
-        ...freshTask(stamp, "Studio"),
-        title: "Review the design brief",
-        priority: "High",
-        status: "In progress",
-        steps: [
-          { title: "Gather references", done: true },
-          { title: "Outline next steps", done: false },
-        ],
-      },
-      {
-        ...freshTask(stamp, "Study"),
-        title: "Prepare for the DBMS exam",
-        estimate: 45,
-      },
-      {
-        ...freshTask(stamp, "Personal"),
-        title: "Pick up groceries",
-        priority: "Low",
-        estimate: 20,
-      },
-      {
-        ...freshTask(stamp, "Personal"),
-        title: "Morning walk",
-        priority: "Low",
-        estimate: 20,
-        status: "Done",
-        doneOn: stamp,
-      },
-      {
-        ...freshTask(key(add(today, 1)), "Studio"),
-        title: "Send project update",
-        estimate: 15,
-      },
-    ].map((task, i) => ({ ...task, id: "starter-" + i, sample: true })),
+    tasks: [],
   };
 }
 export const finished = (t) => t.status === "Done";

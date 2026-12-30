@@ -13,8 +13,6 @@ import {
   ChartPie,
 } from "lucide-react";
 import "./financePro.css";
-import { Envelopes } from "./envelopes";
-import { Billing } from "./billing";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   Plus,
@@ -48,6 +46,8 @@ import { BudgetEditor, Overview, Transaction, HistoryChart } from "./overview";
 import {
   kindOf,
   total,
+  overview,
+  monthBudget,
   monthKey,
   monthName,
   duplicateCount,
@@ -132,7 +132,7 @@ export function Finance({
   bills,
   update,
 }) {
-  const [tab, view] = useState("Ledger"),
+  const [tab, view] = useState("Workbooks"),
     [detail, inspect] = useState(null);
   const save = (wealth) => commit(rows, budgets, bills, allocations, wealth);
   const [period, periodTo] = useState(
@@ -282,7 +282,6 @@ export function Finance({
       pendingFocus.current = false;
   }
   function transaction(entry) {
-    view("Ledger");
     if (commit([...rows, entry])) {
       setPeriod(entry.date.slice(0, 7));
       order(null);
@@ -437,21 +436,6 @@ export function Finance({
           <small>{monthName(period)} · INR</small>
         </div>
         <div className="spacer" />
-        <Envelopes
-          {...{
-            allocations,
-            rows,
-            period,
-            limit,
-            commit,
-            categoryNames,
-            startLimits,
-          }}
-        />
-        <Billing
-          startBills={startBills}
-          {...{ rows, bills, period, limit, commit }}
-        />
         <button className="outline" onClick={() => open("history")}>
           <ChartNoAxesColumn />
           Trends
@@ -461,52 +445,67 @@ export function Finance({
           New transaction
         </button>
       </header>
-      <div className="financeTabs">
-        {[
-          ["Ledger", LayoutGrid],
-          ["Accounts", Wallet],
-          ["Reports", ChartPie],
-          ["Workbooks", BookOpen],
-        ].map(([v, I]) => (
-          <button
-            key={v}
-            className={tab === v ? "selected" : ""}
-            aria-pressed={tab === v}
-            onClick={() => view(v)}
-          >
-            <I />
-            {v}
-          </button>
-        ))}
-        <div className="spacer" />
-        {tab === "Ledger" && (
-          <>
-            <button onClick={() => open("views")}>
-              <Bookmark />
-              Saved filters
-            </button>
-            <button onClick={() => open("bank")}>
-              <Landmark />
-              Statement
-            </button>
-          </>
-        )}
-      </div>
-      {tab === "Accounts" && (
-        <Portfolio
-          {...{ w, save, rows, bills }}
-          showLedger={(payment) => {
-            setPeriod("");
-            setFilters({ ...defaults, payment });
-            view("Ledger");
-          }}
-        />
-      )}
-      {tab === "Workbooks" && (
-        <Books {...{ w, save, filtered, undo, redo, past, future }} />
-      )}
-      {tab === "Reports" && <Reports {...{ rows, filtered }} />}
-      {tab === "Ledger" && (
+      {(() => {
+        const activePeriod = period || monthKey(new Date());
+        const monthRows = rows.filter((r) => r.date.startsWith(activePeriod));
+        const stats = overview(monthRows);
+        const spent = stats.spent;
+        const income = stats.income;
+        const b = limit ? monthBudget(spent, limit) : null;
+        return (
+          <div className="workbookBudgetBar">
+            <div className="wbStat">
+              <small>Total spending · {monthName(activePeriod)}</small>
+              <b>{money(spent)}</b>
+              <span>{stats.count} {stats.count === 1 ? "expense" : "expenses"} · Income {money(income)}</span>
+            </div>
+            <div className="wbStat wbBudget">
+              <div className="line" style={{ justifyContent: "space-between", width: "100%" }}>
+                <small>Monthly budget</small>
+                <div className="line" style={{ gap: 4 }}>
+                  <button
+                    className="sm outline"
+                    aria-label="Previous month"
+                    onClick={() => setPeriod(monthKey(shiftMonth(date(activePeriod + "-01"), -1)))}
+                  >
+                    &lt;
+                  </button>
+                  <button
+                    className="sm outline"
+                    aria-label="Next month"
+                    onClick={() => setPeriod(monthKey(shiftMonth(date(activePeriod + "-01"), 1)))}
+                  >
+                    &gt;
+                  </button>
+                  <button className="sm outline" onClick={() => open("budget")}>
+                    {limit ? "Edit budget" : "+ Set budget"}
+                  </button>
+                </div>
+              </div>
+              {b ? (
+                <>
+                  <b className={b.remaining < 0 ? "overBudget" : ""}>
+                    {money(limit)} <small style={{ fontWeight: 400, color: "var(--dim)" }}>({b.remaining < 0 ? money(-b.remaining) + " over" : money(b.remaining) + " left"})</small>
+                  </b>
+                  <div className="wbMeter" aria-label="Budget progress">
+                    <span
+                      className={b.remaining < 0 ? "over" : ""}
+                      style={{ width: Math.min(100, Math.round(b.ratio)) + "%" }}
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <b>No limit set</b>
+                  <span>Set a monthly budget to track remaining spend.</span>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+      <Books {...{ w, save, filtered, undo, redo, past, future }} />
+      {false && (
         <>
           <Overview
             rows={rows}
@@ -895,7 +894,7 @@ export function Finance({
           </p>
         </details>
       )}
-      {modal === "budget" && (
+          {modal === "budget" && (
         <BudgetEditor
           {...{ close, period, limit }}
           previous={budgets[monthKey(shiftMonth(date(period + "-01"), -1))]}

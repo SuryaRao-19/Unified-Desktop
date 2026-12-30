@@ -46,7 +46,8 @@ export const repeats = [
 ];
 export const prefs = {
   board: false,
-  theme: "Light",
+  theme: "Dark",
+  palette: "Obsidian",
   accent: "Violet",
   collection: "Watched",
   classes: true,
@@ -148,46 +149,10 @@ export const empty = () => ({
   prefs: { ...prefs },
 });
 export function initial(today = new Date()) {
-  const first = monday(today);
-  const samples = [
-    [0, 8, 1, "Morning run", 0],
-    [0, 10, 1.5, "Design studio", 2],
-    [0, 13, 1, "Team sync", 1],
-    [0, 16, 1.5, "Project review", 1],
-    [1, 9, 1.5, "Deep work", 1],
-    [1, 12, 1, "Lunch with Alex", 0],
-    [1, 15, 2, "Database systems", 2],
-    [2, 8, 1, "Pilates", 0],
-    [2, 10, 2, "Product design", 1],
-    [2, 14, 1, "Office hours", 2],
-    [2, 17, 1, "Grocery run", 0],
-    [3, 9, 1, "Weekly sync", 1],
-    [3, 11, 1.5, "Algorithms", 2],
-    [3, 15, 1, "Submit report", 4],
-    [4, 8, 1, "Morning run", 0],
-    [4, 10, 1.5, "DBMS exam", 3],
-    [4, 13, 2, "Sprint planning", 1],
-    [4, 17, 1, "Coffee with Sam", 0],
-    [5, 10, 1.5, "Brunch", 0],
-    [5, 14, 1.5, "Study group", 2],
-    [6, 9, 1, "Yoga", 0],
-    [6, 16, 1, "Plan the week", 1],
-  ];
   return {
     ...empty(),
     ...newWorkspace(today),
-    events: samples.map(([day, h, len, title, type], i) => ({
-      id: "sample" + i,
-      date: key(add(first, day)),
-      start: h * 60,
-      end: (h + len) * 60,
-      title,
-      type: types[type],
-      repeat: "Never",
-      alert: -1,
-      notes: "",
-      sample: true,
-    })),
+    events: [],
   };
 }
 const isString = (s) => typeof s === "string";

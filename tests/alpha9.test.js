@@ -28,10 +28,15 @@ const day = date("2026-12-23"),
   tomorrow = add(day, 1);
 const parse = (text) => parseQuick(text, tomorrow, day);
 const event = {
-  ...initial(day).events[0],
-  date: key(day),
   id: "first",
+  date: key(day),
+  start: 540,
+  end: 600,
+  title: "Morning run",
+  type: "Personal",
   repeat: "Weekly",
+  alert: -1,
+  notes: "",
 };
 test("seven palettes and custom dashboard arrangements round trip", () => {
   for (const palette of Object.keys(palettes)) {
@@ -227,6 +232,13 @@ test("workload merges overlaps and counts overnight fragments", () => {
 });
 test("catch-up preserves metadata, excludes completed tasks, respects overnight work", () => {
   const data = initial(day);
+  data.tasks = [
+    { id: "t-0", title: "Draft spec", priority: "High", status: "In progress", due: key(day), project: "Work", notes: "", estimate: 30, steps: [], repeat: "Once", doneOn: "" },
+    { id: "t-1", title: "Study notes", priority: "Medium", status: "To do", due: key(day), project: "Study", notes: "", estimate: 45, steps: [], repeat: "Once", doneOn: "" },
+    { id: "t-2", title: "Errands", priority: "Low", status: "To do", due: key(day), project: "Personal", notes: "", estimate: 20, steps: [], repeat: "Once", doneOn: "" },
+    { id: "t-3", title: "Walk", priority: "Low", status: "Done", due: key(day), project: "Personal", notes: "", estimate: 20, steps: [], repeat: "Once", doneOn: key(day) },
+    { id: "t-4", title: "Send update", priority: "Medium", status: "To do", due: key(add(day, 1)), project: "Work", notes: "", estimate: 15, steps: [], repeat: "Once", doneOn: "" },
+  ];
   const old = key(add(day, -1));
   data.events = data.tasks.map((t, i) => ({
     ...blockFor(t, old, 540),
@@ -253,6 +265,12 @@ test("catch-up preserves metadata, excludes completed tasks, respects overnight 
 test("due date overlays omit paused bills and completed tasks", async () => {
   const { dueMarkers } = await import("../src/calendarTools.js");
   const data = initial(day);
+  data.tasks = [
+    { id: "t-0", title: "Draft spec", priority: "High", status: "In progress", due: key(day), project: "Work", notes: "", estimate: 30, steps: [], repeat: "Once", doneOn: "" },
+    { id: "t-1", title: "Study notes", priority: "Medium", status: "To do", due: key(day), project: "Study", notes: "", estimate: 45, steps: [], repeat: "Once", doneOn: "" },
+    { id: "t-2", title: "Errands", priority: "Low", status: "To do", due: key(day), project: "Personal", notes: "", estimate: 20, steps: [], repeat: "Once", doneOn: "" },
+    { id: "t-3", title: "Walk", priority: "Low", status: "Done", due: key(day), project: "Personal", notes: "", estimate: 20, steps: [], repeat: "Once", doneOn: key(day) },
+  ];
   data.bills = [
     { label: "Rent", due: key(day) },
     { label: "Inactive", due: key(day), paused: true },

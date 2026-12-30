@@ -88,9 +88,23 @@ else {
   });
   app.on("window-all-closed", () => app.quit());
   app.whenReady().then(() => {
-    db = new DatabaseSync(
-      path.join(app.getPath("userData"), "unified-v2.sqlite"),
-    );
+    const dbFile = path.join(app.getPath("userData"), "unified-v2.sqlite");
+    db = new DatabaseSync(dbFile);
+    // Daily rolling backup (keeps last 7 snapshots in userData\backups)
+    try {
+      if (fs.existsSync(dbFile) && fs.statSync(dbFile).size > 0) {
+        const bkDir = path.join(app.getPath("userData"), "backups");
+        fs.mkdirSync(bkDir, { recursive: true });
+        const d = new Date();
+        const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const dest = path.join(bkDir, `unified-${stamp}.sqlite`);
+        if (!fs.existsSync(dest)) fs.copyFileSync(dbFile, dest);
+        const backups = fs.readdirSync(bkDir).filter((f) => /^unified-\d{4}-\d{2}-\d{2}\.sqlite$/.test(f)).sort();
+        while (backups.length > 7) {
+          try { fs.unlinkSync(path.join(bkDir, backups.shift())); } catch { break; }
+        }
+      }
+    } catch {}
     db.exec(
       "CREATE TABLE IF NOT EXISTS profile (id INTEGER PRIMARY KEY, data TEXT NOT NULL)",
     );
@@ -116,6 +130,11 @@ else {
     });
     ipcMain.on("show", show);
     ipcMain.on("widget", openWidget);
+    ipcMain.on("fullscreen", (ev, on) => {
+      if (ev.sender === main?.webContents && main && !main.isDestroyed()) {
+        main.setFullScreen(Boolean(on));
+      }
+    });
     ipcMain.on("notify", (ev, msg) => {
       if (ev.sender === main.webContents && Notification.isSupported()) {
         const n = new Notification({

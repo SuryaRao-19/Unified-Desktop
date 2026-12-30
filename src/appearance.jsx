@@ -1,12 +1,18 @@
 import React from "react";
 import { Check } from "lucide-react";
-import { palettes, colors, darkPalette } from "./appearance.js";
-export function Appearance({ prefs, pref }) {
+import {
+  darkNames,
+  lightNames,
+  colors,
+  darkPalette,
+} from "./appearance.js";
+
+function PaletteGroup({ title, names, prefs, pref }) {
   return (
-    <article>
-      <h3>Appearance</h3>
+    <div className="paletteGroup">
+      <div className="paletteGroupLabel">{title}</div>
       <div className="paletteList">
-        {Object.keys(palettes).map((name) => {
+        {names.map((name) => {
           const selected = prefs.palette === name;
           return (
             <button
@@ -34,6 +40,27 @@ export function Appearance({ prefs, pref }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+export function Appearance({ prefs, pref }) {
+  return (
+    <article>
+      <h3>Appearance</h3>
+      <div className="line themeModeRow">
+        {["Dark", "Light", "System"].map((t) => (
+          <button
+            key={t}
+            className={!prefs.palette && prefs.theme === t ? "active" : "outline"}
+            onClick={() => pref({ theme: t, palette: undefined })}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <PaletteGroup title="Dark themes" names={darkNames} prefs={prefs} pref={pref} />
+      <PaletteGroup title="Light themes" names={lightNames} prefs={prefs} pref={pref} />
       <div className="line wrap visualOptions">
         <label>
           Typeface
@@ -66,5 +93,68 @@ export function Appearance({ prefs, pref }) {
         </label>
       </div>
     </article>
+  );
+}
+
+export function QuickThemePicker({ prefs, pref, close }) {
+  const apply = (name) => {
+    pref({
+      palette: name,
+      theme: darkPalette(name) ? "Dark" : "Light",
+      customAccent: false,
+    });
+    close?.();
+  };
+  return (
+    <div className="themePopover" role="dialog" aria-label="Color themes">
+      <div className="paletteGroupLabel">Dark</div>
+      <div className="swatchGrid">
+        {darkNames.map((name) => {
+          const c = colors(name);
+          const active = prefs.palette === name;
+          return (
+            <button
+              key={name}
+              className={"swatchBtn" + (active ? " active" : "")}
+              onClick={() => apply(name)}
+            >
+              <span
+                className="swatchDot"
+                style={{
+                  background: `linear-gradient(135deg, ${c["--paper"]} 50%, ${c["--accent"]} 50%)`,
+                  borderColor: c["--line"],
+                }}
+              />
+              {name}
+            </button>
+          );
+        })}
+      </div>
+      <div className="paletteGroupLabel" style={{ marginTop: 10 }}>
+        Light
+      </div>
+      <div className="swatchGrid">
+        {lightNames.map((name) => {
+          const c = colors(name);
+          const active = prefs.palette === name;
+          return (
+            <button
+              key={name}
+              className={"swatchBtn" + (active ? " active" : "")}
+              onClick={() => apply(name)}
+            >
+              <span
+                className="swatchDot"
+                style={{
+                  background: `linear-gradient(135deg, ${c["--paper"]} 50%, ${c["--accent"]} 50%)`,
+                  borderColor: c["--line"],
+                }}
+              />
+              {name}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
